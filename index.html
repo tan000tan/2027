@@ -373,7 +373,9 @@ html,body{position:fixed;inset:0}
 
 /* 各幕细节层（不改原页面整体） */
 .fx-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-#s5Fx{z-index:1}
+#s5Fx{z-index:3}
+#s5Map{z-index:2}
+#s5 #credits{z-index:10;text-shadow:0 2px 14px rgba(5,7,15,.88),0 0 6px rgba(5,7,15,.65)}
 #s2Lamp{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(80% 40% at 50% 0%,rgba(255,228,170,.2),transparent 68%),radial-gradient(100% 100% at 50% 50%,transparent 62%,rgba(16,8,2,.28))}
 #s2.tr-zooming{background:transparent!important}#s2.tr-zooming #s2Lamp{opacity:0}#s2.tr-zooming #pickOneBtn,#s2.tr-zooming .next{opacity:0;pointer-events:none;transition:opacity .35s ease}
 
@@ -1709,7 +1711,7 @@ html,body{position:fixed;inset:0}
 <button class="next" data-go="5">下一步</button></section>
 
 <section class="stage" id="s6"><canvas class="fx-layer" id="s6Fx"></canvas><img class="thanks-img" src="./thanks-title.webp" alt="谢谢各位 2026 年的陪伴 红包拿好，2027 继续闹"><img class="sig-img" src="./tan-sig.webp" alt="— Tan"><div id="visitorBadge"></div><div class="s6-actions"><button type="button" class="act-btn primary" id="makeCardBtn">生成纪念卡</button><button type="button" class="act-btn" id="copyLinkBtn">复制链接</button></div><button class="next" data-go="6">片尾</button></section>
-<section class="stage" id="s5"><canvas class="fx-layer" id="s5Fx"></canvas><div id="credits"><div class="line"><span>想法</span><i>——</i><b>Tan</b></div><div class="line"><span>代码实现</span><i>——</i><b>agy</b></div><div class="line"><span>监制</span><i>——</i><b>Tan</b></div><div class="line"><span>生图</span><i>——</i><b>potato</b></div><div class="line"><span>动作设计</span><i>——</i><b>Tan</b></div><div class="line"><span>规格</span><i>——</i><b>potato</b></div><div class="line"><span>部署</span><i>——</i><b>Tan</b></div><div class="line"><span>验收</span><i>——</i><b>Tan</b></div><div class="line"><span>主演</span><i>——</i><b>Jolly</b></div><div class="line"><span>特别出演</span><i>——</i><b>Clawd</b></div><div class="line"><span>特别鸣谢</span><i>——</i><b>每一位点进来的人</b></div><div class="end">2027 见</div></div>
+<section class="stage" id="s5"><canvas class="fx-layer" id="s5Fx"></canvas><canvas class="fx-layer" id="s5Map" aria-hidden="true"></canvas><div id="credits"><div class="line"><span>想法</span><i>——</i><b>Tan</b></div><div class="line"><span>代码实现</span><i>——</i><b>agy</b></div><div class="line"><span>监制</span><i>——</i><b>Tan</b></div><div class="line"><span>生图</span><i>——</i><b>potato</b></div><div class="line"><span>动作设计</span><i>——</i><b>Tan</b></div><div class="line"><span>规格</span><i>——</i><b>potato</b></div><div class="line"><span>部署</span><i>——</i><b>Tan</b></div><div class="line"><span>验收</span><i>——</i><b>Tan</b></div><div class="line"><span>主演</span><i>——</i><b>Jolly</b></div><div class="line"><span>特别出演</span><i>——</i><b>Clawd</b></div><div class="line"><span>特别鸣谢</span><i>——</i><b>每一位点进来的人</b></div><div class="end">2027 见</div></div>
 <div id="lanternLayer" aria-hidden="true"></div>
 <div id="s5Counter"></div>
 <div id="s5EndActions"><button type="button" class="act-btn primary" id="s5LanternBtn">放一盏灯</button><button type="button" class="act-btn" id="s5CardBtn">生成纪念卡</button><button type="button" class="act-btn" id="s5CopyBtn">复制链接</button></div>
@@ -1736,7 +1738,7 @@ function go(n){const prev=cur;const _ov=$('#opening');if(_ov&&n!==0){_ov.pause()
  if(cur===3&&n!==3){stopWishes();setTimeout(()=>{if(cur!==3&&window.__fwStop)window.__fwStop()},950)}
  if(cur===1&&n!==1&&window.__fxStop)window.__fxStop('s1Fx');
  if(cur===5&&n!==5&&window.__fxStop)window.__fxStop('s6Fx');
- if(cur===6&&n!==6){if(window.__fxStop)window.__fxStop('s5Fx');clearTimeout(creditsEndTimer);clearInterval(window.__lanternInt);window.__lanternInt=null;const ll=$('#lanternLayer');if(ll)ll.textContent=''}
+ if(cur===6&&n!==6){if(window.__fxStop)window.__fxStop('s5Fx');if(window.__s5MapStop)try{window.__s5MapStop()}catch(e){}clearTimeout(creditsEndTimer);clearInterval(window.__lanternInt);window.__lanternInt=null;const ll=$('#lanternLayer');if(ll)ll.textContent=''}
  $$('.stage').forEach((s,i)=>{s.classList.toggle('on',i===n);s.classList.toggle('gone',i<n)});cur=n;
  if(n===1){startWallPreload();if(window.__fxStart)window.__fxStart('s1Fx','s1')}
  if(n===2)buildWall();
@@ -1744,7 +1746,7 @@ function go(n){const prev=cur;const _ov=$('#opening');if(_ov&&n!==0){_ov.pause()
  if(n===5&&window.__fxStart)window.__fxStart('s6Fx','s6');
  if(n===6){runCredits();if(window.__fxStart)window.__fxStart('s5Fx','s5top')}
  if(n===0&&store.get('seen')){const sb=$('#startBtn');if(sb)sb.textContent='再 演 一 遍'}}
-$$('.next').forEach(b=>b.onclick=()=>{if(b.id==='skipNoteBtn'&&window.__runPlaneTransition){audio();wallReady=false;window.__runPlaneTransition();return}go(+b.dataset.go)});
+$$('.next').forEach(b=>b.onclick=()=>{if(b.id==='skipNoteBtn'&&window.__runPlaneTransition){audio();window.__runPlaneTransition();return}go(+b.dataset.go)});
 /* 声音：WebAudio 合成真实感音效 */
 let AC=null;function audio(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}
 function noise(dur,filterFreq,type='lowpass',gain=.25){if(!AC)return;const n=AC.createBufferSource(),buf=AC.createBuffer(1,AC.sampleRate*dur,AC.sampleRate),d=buf.getChannelData(0);
@@ -1773,17 +1775,16 @@ window.__fxStart=(id,mode)=>{
  if(mode==='s5top'){
   if(!window.__sheepImgs){const a=new Image(),b=new Image();a.src='./sheep-a.webp';b.src='./sheep-b.webp';window.__sheepImgs={a,b}}
   const {a:sImgA,b:sImgB}=window.__sheepImgs;
-  const stars=Array.from({length:18},()=>({x:Math.random()*w*.88+w*.06,y:Math.random()*h*.24+h*.06,r:Math.random()<.28?2.2:1.35,ph:Math.random()*6.28,sp:.9+Math.random()*1.4,c:Math.random()<.35?'#ffe9b0':'#ffffff'}));
+  const stars=Array.from({length:18},()=>({x:Math.random()*w*.88+w*.06,y:Math.random()*h*.24+h*.06,r:.45+Math.random()*.30,ph:Math.random()*6.28,sp:.9+Math.random()*1.4,c:Math.random()<.55?'#f2c982':'#dfa65e'}));
   const narrow=w<640;
   const totems=[
-   {im:sImgA,x:narrow?w*.18:w*.18,y:h*.28,w:narrow?100:176,ph:0,cyc:5.8,peak:.28,rot:-.04},
-   {im:sImgB,x:narrow?w*.82:w*.81,y:h*.36,w:narrow?108:194,ph:1.9,cyc:6.4,peak:.27,rot:.03},
    {im:sImgB,x:narrow?w*.18:w*.20,y:h*.69,w:narrow?104:184,ph:3.5,cyc:6.1,peak:.25,rot:-.03,flip:true},
    {im:sImgA,x:narrow?w*.82:w*.80,y:h*.74,w:narrow?96:168,ph:5.1,cyc:6.8,peak:.26,rot:.04}
   ];
   let t=0,last=performance.now();
   const tick=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;g.clearRect(0,0,w,h);
-   for(const s of stars){g.globalAlpha=.38+.62*(.5+.5*Math.sin(t*s.sp+s.ph));g.fillStyle=s.c;g.shadowColor=s.c;g.shadowBlur=9;g.beginPath();g.arc(s.x,s.y,s.r,0,6.283);g.fill()}
+   const starEnv=t<14.5?1:(t<16.95?Math.max(0,1-(t-14.5)/2.45):0);
+   if(starEnv>.005){g.shadowBlur=0;for(const s of stars){g.globalAlpha=(.06+.08*(.5+.5*Math.sin(t*s.sp+s.ph)))*starEnv;g.fillStyle=s.c;g.beginPath();g.arc(s.x,s.y,s.r,0,6.283);g.fill()}}
    g.shadowBlur=0;
    let env=1;if(t<.6)env=0;else if(t<1.8)env=(t-.6)/1.2;else if(t>14.3)env=0;else if(t>12.8)env=Math.max(0,1-(t-12.8)/1.5);
    if(env>.002){for(const tm of totems){if(!tm.im.complete||!tm.im.naturalWidth)continue;
@@ -1937,7 +1938,7 @@ $('#submitNote').onclick=async()=>{audio();if(!siteSettings.notes_enabled){toast
   });
  }
  const j=$('#j1');j.style.transform='translateY(-26px) rotate(-8deg)';pop();
- wallReady=false;
+ if(toSend.length)wallReady=false;
  if(window.__runPlaneTransition){window.__runPlaneTransition(()=>{j.style.transform=''});}
  else{await wait(480);j.style.transform='';go(2);setTimeout(()=>thud(.6),650)}};
 /* 第三幕：便签墙 */
@@ -2058,7 +2059,7 @@ function renderWallNotes(){const wall=$('#wall');wall.textContent='';
    const zp=document.createElement('p');zp.textContent=typeof n.t==='string'?n.t:'';zb.appendChild(zp);
    $('#zoom').style.display='flex';pop()};
   d.onclick=()=>{if(window.__moved&&window.__moved()>6)return;openNote()};
-  wallItems.push({el:d,cx:lx+sh[0]/2,cy:ty+sh[1]/2,isMine:i<mineN,open:openNote});
+  wallItems.push({el:d,cx:lx+sh[0]/2,cy:ty+sh[1]/2,isMine:i<mineN,y:n.y,hasImg:!!imgUrl,open:openNote});
   frag.appendChild(d)});
  wall.appendChild(frag);
  window.__wallItems=wallItems;
@@ -2081,6 +2082,7 @@ function preloadImgList(urls,concurrency){
 }
 function startWallPreload(){
  if(preloadStarted)return;preloadStarted=true;
+ try{const bm=(getComputedStyle($('#wall')).backgroundImage||'').match(/url\(["']?([^"')]+)["']?\)/);if(bm&&bm[1]&&!window.__wallBgImg){const bi=new Image();bi.src=bm[1];window.__wallBgImg=bi}}catch(e){}
  fetch('/api/notes',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
   if(d&&d.ok){
    applySiteSettings(d);
@@ -2118,7 +2120,7 @@ function buildWall(){const wall=$('#wall');if(!wallReady){renderWallNotes();wall
   if(cur===2&&(drag||zoomMoving||inertia||flying))wallRaf=requestAnimationFrame(step)};
  const wake=()=>{if(!wallRaf&&cur===2)wallRaf=requestAnimationFrame(step)};
  window.__wallFlyTo=(cx,cy,cb)=>{const b=getBounds(),wh=parseInt(wall.style.height,10)||2600;tsc=1.08;const _mx=b.vw-1900*tsc,_my=b.vh-wh*tsc;const tx=_mx>0?_mx/2:Math.min(0,Math.max(_mx,b.vw/2-cx*tsc));const ty=_my>0?_my/2:Math.min(0,Math.max(_my,b.vh/2-cy*tsc));vx=0;vy=0;drag=null;fly={tx,ty,cb};wake()};
- window.__wallPickRandom=()=>{const list=window.__wallItems||[];if(!list.length)return;const pool=list.filter(it=>!it.isMine);const arr=pool.length?pool:list;let idx=Math.floor(Math.random()*arr.length);if(arr.length>1&&idx===lastPick)idx=(idx+1)%arr.length;lastPick=idx;const it=arr[idx];window.__wallFlyTo(it.cx,it.cy,()=>{setTimeout(()=>{if(cur===2)it.open()},160)})};
+ window.__wallPickRandom=()=>{const list=window.__wallItems||[];if(!list.length)return;const pool=list.filter(it=>!it.isMine);const arr=pool.length?pool:list;const w=it=>(it.y===26&&it.hasImg)?1.5:1;let total=0;for(const it of arr)total+=w(it);let r=Math.random()*total,idx=arr.length-1;for(let i=0;i<arr.length;i++){r-=w(arr[i]);if(r<=0){idx=i;break}}if(arr.length>1&&idx===lastPick)idx=(idx+1)%arr.length;lastPick=idx;const it=arr[idx];window.__wallFlyTo(it.cx,it.cy,()=>{setTimeout(()=>{if(cur===2)it.open()},160)})};
  window.__wallStop=stopWall;window.__wallWake=wake;
  const ptrs=new Map();let pinchD=0;
  wall.addEventListener('pointerdown',e=>{e.preventDefault();fly=null;ptrs.set(e.pointerId,[e.clientX,e.clientY]);
@@ -3003,10 +3005,11 @@ function renderS5Counter(){
 function runCredits(){const c=$('#credits'),endBar=$('#s5EndActions'),cnt=$('#s5Counter'),ll=$('#lanternLayer');
  if(endBar)endBar.classList.remove('show');if(cnt)cnt.classList.remove('show');if(ll)ll.textContent='';
  clearTimeout(creditsEndTimer);
+ if(window.__s5MapStart)try{window.__s5MapStart()}catch(e){}
  fetch('/api/status',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.ok&&typeof d.visits==='number'&&d.visits>0){totalVisits=d.visits;renderS5Counter()}}).catch(()=>{});
  c.style.top='0';c.style.transition='none';c.style.transform='translateY('+(c.parentElement.clientHeight||innerHeight)+'px)';
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transition='transform 16s linear';c.style.transform='translateY(-'+(c.clientHeight+40)+'px)'}));
- clearInterval(window.__lanternInt);creditsEndTimer=setTimeout(()=>{if(cur===6){renderS5Counter();if(cnt)cnt.classList.add('show');if(endBar)endBar.classList.add('show');spawnLantern();setTimeout(spawnLantern,700);window.__lanternInt=setInterval(()=>{if(cur===6)spawnLantern()},4800)}},14500)}
+ clearInterval(window.__lanternInt);creditsEndTimer=setTimeout(()=>{if(cur===6){renderS5Counter();if(cnt)cnt.classList.add('show');if(endBar)endBar.classList.add('show');const hasMapLift=!!(window.__s5MapHasPoints&&window.__s5MapHasPoints());if(!hasMapLift){spawnLantern();setTimeout(spawnLantern,700);window.__lanternInt=setInterval(()=>{if(cur===6)spawnLantern()},4800)}}},14500)}
 $('#s5LanternBtn').addEventListener('click',()=>{audio();pop();spawnLantern();setTimeout(spawnLantern,220)});
 
 /* ===== 新增：D1 跨年编号预留位 / 复制链接 / 拍立得纪念卡 ===== */
@@ -3172,7 +3175,7 @@ $('#closeCardBtn').addEventListener('click',()=>$('#cardModal').classList.remove
 $('#cardModal').addEventListener('click',e=>{if(e.target===$('#cardModal'))$('#cardModal').classList.remove('show')});
 /* 进站自动登记/获取 D1 真实跨年编号（未部署后端时静默降级） */
 (function(){const uid=store.get('uid','');if(!uid)return;
- fetch('/api/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid,ref:document.referrer||''})}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.ok){applySiteSettings(d);if(d.no&&window.__setVisitorNo)window.__setVisitorNo(d.no)}}).catch(()=>{})})();
+ fetch('/api/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid,ref:document.referrer||''})}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.ok){applySiteSettings(d);if(d.no&&window.__setVisitorNo)window.__setVisitorNo(d.no)}}).catch(()=>{}).finally(()=>{if(window.__s5MapPrefetch)try{window.__s5MapPrefetch()}catch(e){}})})();
 
 /* ===== 6 段电影级转场引擎（仅特效，不改内容与文案） ===== */
 (function(){
@@ -3253,14 +3256,66 @@ $('#cardModal').addEventListener('click',e=>{if(e.target===$('#cardModal'))$('#c
   const startX=vw/2-950*fitSc, startY=vh/2-(wallH2/2)*fitSc;
   const endX=Math.min(0,Math.max(vw-1900*endSc,vw/2-950*endSc));
   const endY=Math.min(0,Math.max(vh-wallH2*endSc,vh/2-1150*endSc));
+  // 微调：飞行期用单张轻量离屏快照缩放（避免真实 DOM #wall 跨过 0.25 缩放桶触发 GPU 全量重光栅化卡顿）
+  const snapK=0.5,snapW=Math.round(1900*snapK),snapH=Math.round(wallH2*snapK);
+  const snapCv=document.createElement('canvas');snapCv.width=snapW;snapCv.height=snapH;
+  snapCv.style.cssText='position:absolute;left:0;top:0;width:1900px;height:'+wallH2+'px;transform-origin:0 0;z-index:10;pointer-events:none;opacity:0;will-change:transform,opacity;transform:translate3d('+startX+'px,'+startY+'px,0) scale('+fitSc+')';
+  const sg=snapCv.getContext('2d');
+  sg.fillStyle='#7b522e';sg.fillRect(0,0,snapW,snapH);
+  try{
+   if(!window.__wallBgImg){
+    const bm=(getComputedStyle(wallEl).backgroundImage||'').match(/url\(["']?([^"')]+)["']?\)/);
+    if(bm&&bm[1]){const bi=new Image();bi.src=bm[1];window.__wallBgImg=bi}
+   }
+   const bg=window.__wallBgImg;
+   if(bg&&bg.complete&&bg.naturalWidth)sg.drawImage(bg,0,0,snapW,snapH);
+   const notes=[...wallEl.querySelectorAll('.wnote')].sort((a,b)=>(parseInt(a.style.zIndex,10)||0)-(parseInt(b.style.zIndex,10)||0));
+   sg.save();sg.scale(snapK,snapK);
+   for(const elN of notes){
+    const nx=elN.offsetLeft,ny=elN.offsetTop,nw=elN.offsetWidth||150,nh=elN.offsetHeight||150;
+    const rm=(elN.style.transform||'').match(/rotate\(([-\d.]+)deg\)/);
+    const rot=rm?parseFloat(rm[1])*Math.PI/180:0;
+    const cm=(elN.style.background||'').match(/#[0-9a-fA-F]{6}|rgb\([^)]+\)/);
+    const fill=cm?cm[0]:'#ffe9a8';
+    sg.save();sg.translate(nx+nw/2,ny+nh/2);sg.rotate(rot);
+    sg.fillStyle='rgba(0,0,0,.28)';sg.fillRect(-nw/2+5,-nh/2+9,nw,nh);
+    sg.fillStyle=fill;sg.fillRect(-nw/2,-nh/2,nw,nh);
+    sg.fillStyle='rgba(255,255,255,.22)';sg.fillRect(-nw/2,-nh/2,nw,18);
+    // 图钉
+    sg.fillStyle='#c99b78';sg.beginPath();sg.arc(0,-nh/2+15,8,0,6.283);sg.fill();
+    sg.fillStyle='#f8e8dc';sg.beginPath();sg.arc(-2,-nh/2+13,3.2,0,6.283);sg.fill();
+    const imN=elN.querySelector('img');
+    let ty=-nh/2+40;
+    if(imN&&imN.complete&&imN.naturalWidth){
+     const iw=nw-24,ih=Math.min(152,Math.max(60,nh-74)),ix=-iw/2,iy=-nh/2+38;
+     sg.fillStyle='#fff';sg.fillRect(ix,iy,iw,ih);
+     const ra=imN.naturalWidth/imN.naturalHeight,rb=(iw-6)/(ih-6);
+     let dw=iw-6,dh=ih-6;if(ra>rb)dh=dw/ra;else dw=dh*ra;
+     sg.drawImage(imN,ix+3+(iw-6-dw)/2,iy+3+(ih-6-dh)/2,dw,dh);
+     ty=iy+ih+12;
+    }
+    const lb=elN.querySelector('b');
+    if(lb){sg.fillStyle='rgba(74,53,23,.58)';sg.font='bold 11px sans-serif';sg.fillText(lb.textContent||'',-nw/2+14,ty-6)}
+    const txt=(elN.lastChild&&elN.lastChild.nodeType===3?elN.lastChild.textContent:'').trim();
+    if(txt){
+     sg.fillStyle='#4a3517';const fz=parseFloat(elN.style.fontSize)||13;sg.font=fz+'px sans-serif';
+     const lineW=Math.max(6,Math.floor((nw-28)/fz));
+     for(let li=0;li<3&&li*lineW<txt.length;li++)sg.fillText(txt.slice(li*lineW,(li+1)*lineW),-nw/2+14,ty+11+li*(fz*1.45));
+    }
+    sg.restore();
+   }
+   sg.restore();
+  }catch(e){}
+  s2.appendChild(snapCv);
   s2.style.transition='none';s2.style.visibility='visible';s2.style.zIndex='6';
   s2.classList.add('tr-zooming');s2.style.opacity='1';s2.style.transform='none';s2.style.filter='none';
   wallEl.style.transformOrigin='0 0';
-  wallEl.style.transform='translate('+startX+'px,'+startY+'px) scale('+fitSc+')';
-  warmSfx();
+  wallEl.style.transform='translate('+endX+'px,'+endY+'px) scale('+endSc+')';
   wallEl.style.opacity='0.004';
-  wallEl.style.willChange='transform,opacity';
-  wallEl.style.contain='layout style';
+  wallEl.style.willChange='opacity';
+  wallEl.style.contain='';
+  wallEl.style.backfaceVisibility='';
+  warmSfx();
   if(mist)mist.style.opacity='0';
 
   // 预绘制云朵精灵贴图（替代每帧 22 次径向渐变，手机帧率直接起飞！）
@@ -3289,7 +3344,7 @@ $('#cardModal').addEventListener('click',e=>{if(e.target===$('#cardModal'))$('#c
    const dt=Math.min(.05,(now-last)/1000);last=now;el+=dt;
    const uF=cl((el-T_FOLD)/T_FLY,0,1);
    if(el>.1&&!f1S){f1S=true;foldSfx()}if(el>.55&&!f2S){f2S=true;foldSfx()}if(el>T_FOLD-.05&&!wh){wh=true;whooshSfx(.9,360,1500)}
-   if(el>T_FOLD-.12){const s1o=Math.max(0,1-(el-(T_FOLD-.12))/.55);if(s1o>0.005||s1.style.opacity!=='0')s1.style.opacity=s1o<=0.005?'0':s1o.toFixed(3)}
+   if(el>T_FOLD-.12){const s1o=Math.max(0,1-(el-(T_FOLD-.12))/.55);if(s1o>0.005||s1.style.opacity!=='0'){s1.style.opacity=s1o<=0.005?'0':s1o.toFixed(3);if(s1o<=0.005)s1.style.visibility='hidden'}}
 
    wg.fillStyle=skyGrad;wg.fillRect(0,0,w,h);
    const camX=uF>0?Math.sin(uF*Math.PI*2.4)*22*(1-uF):0;
@@ -3304,8 +3359,10 @@ $('#cardModal').addEventListener('click',e=>{if(e.target===$('#cardModal'))$('#c
     const curX=lp2(startX,endX,zE)-camX*(1-zE)*.45;
     const curY=lp2(startY,endY,zE);
     const bOp=cl((el-(T_FOLD-.1))/.5,0,1);
-    if(bOp<1||wallEl.style.opacity!=='1')wallEl.style.opacity=bOp>=0.995?'1':bOp.toFixed(3);
-    wallEl.style.transform=`translate3d(${curX.toFixed(1)}px,${curY.toFixed(1)}px,0) scale(${curSc.toFixed(4)})`;
+    const fadeReal=cl((el-(T_FOLD+T_FLY-.18))/.28,0,1);
+    snapCv.style.opacity=(bOp*(1-fadeReal)).toFixed(3);
+    snapCv.style.transform=`translate3d(${curX.toFixed(1)}px,${curY.toFixed(1)}px,0) scale(${curSc.toFixed(4)})`;
+    if(fadeReal>0||wallEl.style.opacity!=='0.004')wallEl.style.opacity=fadeReal>=0.995?'1':Math.max(0.004,fadeReal).toFixed(3);
    }
 
    g.clearRect(0,0,w,h);
@@ -3332,10 +3389,11 @@ $('#cardModal').addEventListener('click',e=>{if(e.target===$('#cardModal'))$('#c
    if(el<T_END){requestAnimationFrame(tick)}
    else{
     g.clearRect(0,0,w,h);wg.clearRect(0,0,w,h);wc.style.display='none';pc.style.display='none';
+    if(snapCv.parentNode)snapCv.remove();
     if(mist)mist.style.opacity='0';
     // 清理全部临时行内样式，无缝落到完全相同的坐标与图钉（零跳动、零换图！）
-    s1.classList.remove('tr-ui-hide');s1.style.opacity='';if(n26)n26.style.opacity='';if(n27)n27.style.opacity='';
-    wallEl.style.opacity='';wallEl.style.willChange='';wallEl.style.contain='';
+    s1.classList.remove('tr-ui-hide');s1.style.opacity='';s1.style.visibility='';if(n26)n26.style.opacity='';if(n27)n27.style.opacity='';
+    wallEl.style.opacity='';wallEl.style.willChange='';wallEl.style.contain='';wallEl.style.backfaceVisibility='';
     s2.classList.remove('tr-zooming');s2.style.transition='';s2.style.visibility='';s2.style.zIndex='';s2.style.opacity='';s2.style.transform='';s2.style.filter='';
     planeBusy=false;window.__planeBusy=false;
     go(2);
@@ -3344,6 +3402,894 @@ $('#cardModal').addEventListener('click',e=>{if(e.target===$('#cardModal'))$('#c
   }
   requestAnimationFrame(tick);
  };
+})();
+
+
+/* ===== 片尾中国地图访客点亮引擎（低亮度克制版 + 2027见闪烁 + 孔明灯收尾） ===== */
+(function(){
+ try{
+  const MAP_DATA = {"s":200,"o":[[23528,7725,20,15,-19,26,41,5,10,19,-9,1,-3,20,27,30,19,2,31,-36,28,-4,35,-21,13,12,-14,24,9,8,74,10,-12,-12,7,1,70,48,8,14,-9,13,19,47,34,15,1,16,66,14,15,16,109,32,26,52,41,27,1,15,41,8,-13,19,23,-1,8,14,63,-8,0,10,12,0,11,-12,52,15,24,-19,3,-24,40,-2,0,-16,23,-22,-9,0,6,-7,-28,-26,-14,1,-3,-15,-17,-1,11,-22,-43,-37,-48,-14,-14,-15,7,-19,-11,-16,-45,-14,15,-16,-11,-4,0,-13,38,-6,8,-13,50,14,-10,-18,-17,-2,8,-8,-9,-6,19,-15,-10,-8,-8,15,-6,-6,8,-5,-18,-13,-28,5,-11,-10,5,-6,-50,-12,8,-8,-4,-21,18,-11,32,20,70,11,2,9,-20,6,10,12,24,3,3,-11,23,0,-13,13,41,5,-2,8,23,12,-10,11,60,39,24,2,65,37,23,-2,7,12,41,2,14,8,-2,10,24,-6,44,10,6,10,33,1,59,-1,9,-16,18,37,26,18,-5,12,114,80,26,-3,-6,14,53,24,28,-4,33,31,20,-4,-7,11,26,15,36,-4,16,10,17,32,34,16,28,37,21,2,-9,8,18,32,-4,9,32,20,-6,8,21,-9,26,22,24,-14,-2,-14,28,-15,-12,-12,34,-8,-7,-3,58,-2,18,-12,73,6,23,-16,18,9,23,33,-31,29,-12,46,-14,10,184,5,0,12,52,25,-7,6,16,19,-4,8,17,3,9,14,35,-20,16,21,16,-8,38,115,43,-2,7,-3,-9,-10,36,-7,-5,-36,38,-21,-2,-10,18,13,11,-37,13,-2,-16,16,14,20,-8,13,-38,12,52,24,76,3,-2,13,22,1,-5,27,18,12,-1,21,22,32,1,21,-24,6,8,28,-5,33,10,40,9,2,-40,133,-29,28,39,20,23,-6,16,14,29,-2,39,30,-9,6,6,11,23,-1,19,26,23,-17,182,-45,45,19,-9,24,10,37,12,17,53,23,4,47,19,1,6,15,12,0,14,26,-8,18,41,18,3,15,-10,6,15,8,-20,15,14,24,18,9,11,68,34,31,-16,23,4,15,26,21,53,10,42,47,-46,64,25,27,1,17,66,22,17,15,-33,2,-33,-16,-53,10,-59,-8,-93,-25,-9,-14,-20,2,-10,-15,-83,3,-62,-40,-32,2,5,-12,-25,-33,-38,9,-79,-18,-57,6,-20,-9,-9,15,-18,2,-85,-10,-13,8,-15,38,-45,36,36,38,-19,22,3,21,-29,-3,-3,20,-13,3,28,54,-88,-2,-61,34,-41,50,-33,2,-9,25,-26,2,-6,-16,-29,9,-26,-8,-14,19,-51,5,11,16,-14,7,-112,-11,-74,11,-22,14,-6,20,-29,12,-6,46,21,37,-55,20,7,20,-14,5,15,23,-15,17,0,18,-74,61,-5,28,17,24,-20,0,5,-15,-18,7,3,13,19,3,-4,9,-24,5,11,18,-33,16,12,8,-1,14,-54,48,-3,16,13,1,10,17,-52,17,26,19,-21,2,5,16,-17,17,-13,-2,2,12,-14,10,-23,0,-12,11,29,28,-13,6,-17,-8,-27,28,-30,-8,-3,11,16,16,-26,18,-17,-7,-5,9,-73,22,-50,-8,-4,-13,-38,21,-49,4,-39,31,-23,-6,-52,28,-49,12,-18,-9,6,5,-9,6,-3,-12,-45,13,-90,-22,-78,-2,-17,12,-224,-45,-69,3,-118,-85,-53,-19,9,-38,77,12,55,-22,-10,-5,-12,-37,26,-13,6,-20,-26,-47,-35,-8,-61,-41,-18,0,-23,-56,-12,-2,7,-6,-27,-16,2,-13,-12,0,1,-25,-55,-42,3,-23,-45,-33,-13,-37,-18,-5,47,-6,-8,-28,6,-11,-52,-36,-103,-11,-18,-20,-20,-1,0,-8,-33,-11,-27,-23,-44,-5,-11,-14,-65,23,-83,12,-70,30,-134,-194,6,-11,-56,-61,5,-51,-59,-21,10,-47,72,-47,65,38,38,-8,67,13,61,-15,58,-37,86,75,62,6,89,-11,41,-44,72,-21,3,-25,43,-13,-9,-10,79,-46,29,-56,13,-2,-3,-47,-21,2,-4,-11,-22,-8,-23,10,-47,-5,-40,7,-23,20,-20,-2,1,8,-14,-1,-11,-17,-95,11,-113,-44,-31,17,-35,-5,6,-10,-16,-34,-107,5,-50,-18,-63,-66,3,-38,-22,-17,-48,-11,-47,-35,-67,-14,-89,-1,-35,11,-29,-7,-28,-38,-69,-52,-42,-8,-55,-34,-156,19,-50,18,-32,28,-87,4,-48,-24,-70,-123,50,-59,41,-24,18,-23,-2,-26,-31,-5,-46,-36,-22,1,-87,-33,-117,-110,-65,-27,-41,-2,-72,-32,-51,-8,-53,5,-36,-13,-121,13,-60,-11,-95,11,-39,-19,-97,-15,-209,-68,-102,-40,-44,-33,-17,14,-80,1,1,43,-132,-15,-90,16,-142,55,-52,-2,-76,17,-53,55,-188,33,-108,4,-11,-11,-60,3,-92,-16,-263,17,-204,28,-158,-13,-4,34,-97,76,-4,27,-67,118,-40,5,18,54,-83,-9,-55,17,-24,22,-49,13,-29,31,-141,60,-146,16,-108,-7,-37,14,-99,-2,-22,16,-14,-9,-28,5,-22,16,-50,-5,4,12,-19,9,-6,27,-21,12,1,18,8,30,63,59,-26,57,36,50,-12,4,7,28,-22,21,-9,27,-27,7,-41,42,-14,22,7,13,-11,5,0,19,-25,27,8,2,-50,16,-12,10,-2,22,-61,-10,-38,41,-98,-11,-28,26,-23,-2,-37,16,-13,19,6,12,-16,13,-17,-2,-24,17,-69,19,23,29,-53,16,-17,16,34,20,-15,15,6,11,-9,13,-61,-6,-16,-14,-64,16,-45,-5,-32,-27,18,-29,-13,-13,5,-11,-40,-38,-55,-10,-16,-12,-87,-2,-41,-46,-11,-29,17,-109,14,-14,3,-28,-31,-46,-54,2,-58,-30,-6,-12,-41,30,-163,-8,-72,18,-41,24,-43,11,-26,-4,-29,-84,-10,-4,-74,-159,-23,-9,-1,-32,-15,-31,3,-16,53,-23,11,-16,-7,-28,-129,6,-26,30,-178,-52,-34,6,-26,-10,-21,4,-27,-17,-50,3,-44,-29,16,-6,6,-17,34,10,6,-18,40,-25,-10,-29,13,-44,-4,-28,11,-9,14,-53,47,-64,-14,-32,18,-5,6,-26,-2,-9,-40,0,-43,-21,45,-27,-69,-13,-19,-40,20,-26,-12,-14,17,-34,-24,-12,-6,-10,11,-14,-11,-9,-57,-4,-16,-25,-90,-16,-22,-17,-104,-37,-9,-15,-97,-16,-7,-31,-59,-15,-11,-26,-122,-3,-34,13,-23,-10,-25,-14,-6,-27,-17,-12,2,-28,-20,-16,-3,-15,-41,-24,-11,19,-21,-12,-38,0,-13,-18,-18,7,-24,-9,-8,17,13,22,-18,8,-9,29,-72,-42,-49,1,-30,13,-10,-15,23,-21,-42,1,-5,-13,-20,-4,-44,-34,-18,7,-48,-8,-36,-51,-1,-15,17,-7,6,-24,-17,-23,-45,-2,-29,-18,49,-71,19,-4,-3,-19,-16,4,-9,-15,14,-17,6,-33,42,-17,16,3,-4,9,16,18,54,-5,89,-33,1,-16,-16,-16,3,-32,24,-30,-2,-34,18,-15,-23,-20,10,-22,38,-20,2,-21,-65,-28,-18,14,-12,-10,-31,1,-9,-19,7,-15,69,-3,10,-23,27,15,77,-12,9,-47,35,10,47,-21,33,-51,-9,-12,14,-25,-10,1,1,-13,-16,-6,3,-13,29,-9,13,-40,41,0,1,8,38,12,7,-31,20,-4,15,-19,16,3,69,-30,23,4,17,-14,59,-4,25,14,20,-11,45,6,-25,-26,0,-27,37,-51,-4,-8,12,-11,-5,-32,10,-3,3,-16,29,-6,2,-10,22,6,7,-14,26,3,38,-33,12,6,16,-10,-12,-3,-14,-35,-50,-12,-1,-11,18,-10,7,-49,-19,-16,14,-6,-3,-14,22,-27,60,-47,3,-35,18,-13,-6,-32,15,-11,2,-27,-35,-25,-6,-20,-20,1,-7,-9,-38,30,-8,45,-69,-35,23,-46,-16,-18,8,-16,8,3,52,-44,-23,-21,38,-42,-21,-15,-2,-11,12,-9,-7,-16,8,-11,14,3,27,-31,2,-23,17,-11,47,-4,-3,10,18,10,39,-29,14,11,49,-29,26,-46,118,-29,36,-28,44,-15,19,-46,25,-1,3,29,25,9,5,44,27,-10,2,12,13,3,72,-24,23,4,2,-24,18,-16,-5,-15,76,-23,17,-17,-4,-7,16,3,7,-9,-10,-8,28,-15,24,3,28,-20,26,-1,75,-85,12,-2,51,32,41,-8,3,-9,15,0,-6,-21,4,-18,11,-3,-3,-28,35,-7,15,-24,27,-1,16,-19,31,-13,25,3,15,18,28,-10,-17,-33,1,-23,53,-14,28,10,16,-14,24,23,7,-28,20,-12,29,-53,25,4,-8,33,21,15,8,-38,37,-14,20,10,11,30,8,-7,18,6,106,-57,70,9,4,-9,25,-2,20,25,57,-13,9,19,49,3,49,27,24,-8,16,-13,9,-32,-24,-56,3,-20,40,-51,40,33,-18,19,14,21,-7,12,22,32,27,16,27,42,19,15,35,7,2,9,49,-21,18,11,34,-7,18,-19,41,-8,22,11,39,-26,13,2,13,-20,18,-2,10,25,17,0,12,18,31,-11,4,-14,27,-16,-15,-7,13,0,6,-11,-16,-27,5,-18,27,-15,58,2,11,-17,12,-23,-20,-33,20,-30,-3,-21,107,20,32,-12,61,-3,92,12,54,21,2,25,85,82,50,3,72,30,80,39,22,40,69,27,27,5,23,-20,57,6,5,-18,33,1,7,-16,62,-35,33,-6,25,-24,31,30,26,-1,6,26,-22,11,9,33,34,19,-7,11,17,31,23,-4,23,-39,22,8,25,-36,21,-9,1,-38,12,-12,-7,-8,29,-66,23,6,3,23,22,-4,6,-15,24,-3,-4,-26,11,-19,-9,-24,4,-27,10,-5,-7,-40,10,-46,-9,-54,-11,-8,8,-37,-12,-7,-1,10,-16,-4,8,-30,14,-9,-1,-22,-30,5,-26,-49,-17,-10,-29,15,-7,-48,-39,-33,-20,11,-24,-38,2,-34,13,-13,-50,-21,-3,-59,28,2,9,-19,-10,-13,20,-7,-7,-29,-40,-38,23,-17,51,35,45,16,84,7,10,-10,56,14,4,-10,-44,-28,-1,-32,23,-4,19,-32,-15,-16,21,-23,-7,-19,12,-4,-9,-20,34,-9,-2,-10,11,-6,49,9,36,-13,7,-28,-7,-6,-17,8,4,-18,-30,-21,13,-49,-26,-20,6,-10,-25,-37,13,-10,53,4,77,-20,0,7,20,-2,6,-16,-11,-31,9,-23,36,-8,-12,-16,4,-16,21,-8,40,14,10,-15,19,-2,30,14,28,31,51,19,4,-42,13,0,3,-12,-16,-18,20,-22,-5,-13,14,-11,49,14,13,-3,1,-13,13,5,19,-9,14,21,-18,8,-1,38,3,20,15,6,-17,23,5,21,-14,21,-19,6,0,32,-12,22,16,9,9,38,21,6,25,-24,2,10,27,5,20,-12,25,4,27,42,-4,10,25,19,12,-15,7,6,44,-21,21,-29,20,-8,31,24,2,18,18,6,8,26,23,-11,-1,-12,19,-20,22,40,65,-59,31,62,28,6,3,-20,20,-10,44,31,29,-4,24,29,-11,28,58,30,29,1,17,25,47,-42,3,-23,30,-1,31,-29,28,15,27,0,26,-25,48,16,63,-28,-26,-46,-19,5,-11,-29,1,-22,20,-3,5,-14,2,-60,8,10,52,-12,12,-7,-8,-19,44,-23,14,6,11,-27,23,12,1,-13,12,-2,64,13,19,-23,30,-5,17,2,-8,6,17,10,-2,-22,53,13,26,25,24,-15,79,-7,0,-12,-20,-10,20,-14,78,9,16,24,19,-18,38,-5,-5,-15,-22,-4,1,-24,-18,-18,-4,-41,18,-62,29,-29,-6,-20,14,-33,13,9,35,-7,36,8,38,32,-15,52,-15,1,1,26,-42,15,5,32,6,-7,36,35,41,5,34,32,98,22,-7,-7,7,-6,32,19,41,-1,17,20,12,0,3,-11,33,10,10,6,-14,15,36,17,12,-1,9,-18,23,1,18,20,40,-9,30,32,27,-16,24,23,-4,18,11,16,36,-51,68,52,-9,16,22,41,-19,-1,33,25,-12,38,11,2,27,-55,32,9,-22,-17,0,-10,21,-4,-25,-8,-10,-24,29,3,15,24,15,-5,4,-15,20,-5,-1,19,11,-6,-6,24,14,-9,10,19,-16,9,-21,-10,24,15,-21,7,29,12,25,-32,21,8,4,7,-14,14,9,11,-18,3,39,27,8,-5,-1,-37,24,2,4,-10,38,50,23,-3,0,9,30,-9,8,-18,39,-7,7,21,-14,0,23,22,21,-6,14,-20,45,22,10,-6,40,27,40,-4,14,17,-2,24,48,13,-4,23,29,43,16,-5,91,16,7,24,20,-1,14,36,25,5,45,58,28,15,-22,30,14,30,25,-12,54,20,9,-20,11,2,13,12,-2,20,7,-3,16,22,-27,14,68,7,-14,11,23,5,-9,3,7,14,-16,-3,-11,13,17,4,2,11,-17,15,11,6,7,-15,17,2,-9,-14,21,-7,-3,-18,9,26,-7,16,28,-13,9,6,-4,9,17,3,-47,28,15,16,27,-12,1,22,19,-5,-3,-17,10,7,-1,-15,13,-1,6,16,3,-22,14,7,1,13,-9,0,10,7,20,-15,-2,8,20,4,-10,15,14,3,-20,25,-20,-15,6,-17,-8,-7,-18,23,-21,8,25,11,5,37,13,7,6,21,-11,3,-13,29,14,19,26,1,30,17,-12,0,-12,16,-9,30,-42,7,17,21,49,-13,7,25,23,-3,-22,-29,-20,-6,-4,-14,62,23,-1,32,-16,13,14,11,22,-2,10,36,21,-2,31,15,7,33,17,8,8,24,-14,19,29,40,12,-3,20,27,42,-16,-3,-6,11,8,-5,16,-35,9,14,29,10,9,6,-22,24,1,46,53,18,-12,18,19,-7,3,12,11,-12,32,-19,18,30,13,-1,29,18,0,-33,61,21,-9,11,8,2,-11,37,-11,-3,28,10,17,-11,1,-2,13,13,46,-7,11,-26,4,61,49,-27,-2,-7,13,-10,-7,-40,15,-44,53,-34,27,-21,2,-33,32,108,48,74,-3,4,36,-9,19,-45,48,-75,41,18,16,91,-32,21,13,-5,45,-42,68,-60,23,7,18,-9,3,-5,30,-93,36,1,15,-10,3,13,32,-9,29,-13,8,-7,46,-19,13,-75,150,-11,43,-134,53,-35,21,12,12,-29,3,23,1,-11,6,-40,3,-6,36,6,14,13,-3,-2,7,27,10,-4,22,17,18,9,-5,24,59,53,9,0,25,18,-9,10,32,29,15,-2,-12,21,16,-10,11,-11,-6,8,13,-25,9,13,20,26,-4,2,9,8,-7,-15,-30,85,16,-11,30,2,11,16,0,-10,12,13,15,14,0,8,-20,19,20,4,16,-28,15,37,-9,74,25,-1,8,34,18,-16,-9,33,-12,-4,15,76,32,7,-18,19,14,-4,-10,11,1,0,-10,34,-3,22,10,-4,7,19,-3,11,27,-24,0,4,19,28,12,-10,21,7,14,21,5,-15,8,-61,-3,-16,11,-18,-6,-3,23,-45,-16,-58,4,-13,-11,-19,7,-17,30,-43,-6,-8,26,-20,-1,-19,20,-41,3,-73,-27,-28,-1,8,-7,-11,-8,6,-13,-80,-36,9,-22,-30,-26,-82,-4,-6,16,-19,6,0,11,-14,-10,-16,5,-23,54,17,23,47,4,6,42,-26,-10,-50,64,-57,0,-15,-17,-9,12,-97,17,-25,16,13,19,-36,0,-27,31,8,2,-9,1,0,16],[24089,4488,15,-6,10,-10,14,-24,4,-17,-2,-24,10,-22,35,-6,-2,18,9,10,1,54,13,45,11,24,35,24,23,35,9,28,12,10,-3,12,13,26,28,119,8,17,-3,19,33,48,3,17,12,21,1,18,-10,23,1,20,34,33,-14,6,-6,22,-34,4,-24,27,-18,3,-18,-8,-15,-22,-32,-7,-37,-17,-22,-35,-5,-20,-13,-15,-27,-18,-9,-22,-20,-24,-19,-38,-12,-12,-29,-56,-14,-7,-15,-21,2,-72,-18,-53,2,-5,21,-10,13,-56,19,-38,30,-18],[22008,3998,21,17,29,-4,6,11,13,1,28,-8,33,18,11,-18,13,-8,12,-5,19,2,21,-78,-30,-15,-15,-21,-23,-14,-22,-46,-8,-73,-16,-7,0,-20,-34,-2,-17,-6,-26,-21,-9,-26,-30,0,-27,-7,-7,-29,-33,-10,-46,14,-13,10,-30,1,-6,11,-33,-2,-13,20,-38,7,-9,7,4,38,-2,13,-12,14,0,12,9,11,-10,43,11,42,24,10,8,10,49,34,9,14,15,9,-2,11,28,26,40,-9,5,14,27,13,10,1,10,-7,56,2],[24433,5998,15,-5,8,-6,8,1,4,7,1,9,-7,4,-4,7,2,2,-1,3,-28,3,-12,9,-9,-3,-19,8,-4,-5,10,-12,1,-5,-2,-3,10,-14,15,3,3,-4,9,1],[22092,4213,12,3,8,-4,-4,-14,-1,-13,-5,-2,-7,14,-13,1,-12,-1,-8,-4,-22,-5,2,9,13,10,6,11,10,-2,9,3,12,-6],[23352,4150,2,4,10,2,13,-1,8,-10,2,-10,-6,-11,-8,-6,-14,-2,-9,4,20,6,8,11,-4,11,-22,2],[24360,6271,1,-5,7,-7,35,-3,17,-5,5,10,-2,3,-33,3,-21,8,-10,1,1,-5],[24359,6266,0,7,-11,8,-31,10,-4,6,-9,2,-2,-3,12,-9,32,-16,7,-8,4,-1,2,4],[22571,4348,4,7,-7,0,-11,-7,-12,-4,-4,-8,6,-3,9,1,-10,-11,9,-10,8,5,-3,4,4,9,-3,6,6,10,4,1],[23675,4892,7,11,8,-2,5,-13,-3,-6,-11,4,-10,-3,-5,-7,-10,7,6,2,-2,11,4,1,11,-5],[22087,4234,11,-6,4,0,7,-11,8,2,9,23,-8,-3,-13,-1,-5,5,-14,-7,1,-2],[23397,4692,8,-4,7,7,7,-3,7,5,3,-5,0,-12,-4,-2,-9,4,-6,-2,-5,3,-15,1,-1,4,8,4],[22506,4317,7,1,1,6,10,-3,9,8,-5,6,5,2,0,6,-15,-4,-6,-6,2,-4,-7,-3,-1,-9],[24412,6058,21,8,2,4,3,-4,8,0,3,-6,-3,-13,-15,2,-19,9],[24437,5930,5,8,-2,5,-11,7,-3,8,-9,-1,-7,-13,5,-4,4,3,9,-11,9,-2],[23638,4907,3,-6,-2,-8,-10,-9,-12,3,-3,6,5,15,10,4,9,-5],[23929,4710,9,-1,-2,11,-14,1,-2,-6,-7,2,-1,-11,4,-5,6,0,7,9],[24370,5995,5,-2,12,6,-2,11,-8,9,-7,1,-2,-11,2,-14],[23189,4220,2,-7,7,-6,10,-3,5,4,-4,14,-4,3,-12,0,-4,-5],[24301,4410,1,7,13,0,0,-10,6,-2,-2,-6,-12,5,-6,6],[24689,5145,5,-2,8,2,0,6,-6,3,-7,-4,0,-5],[22825,4448,8,-7,-2,-5,-7,0,1,12]],"i":[[23145,7909,-11,14,-30,-4,-15,38,24,6,-28,27,35,34,50,5,24,24,-40,36,-3,19,82,24,16,26,42,-5,-23,33,27,-6,-4,16,29,-1,3,16,15,-2,5,-27,50,-40,110,-10,-61,-32,11,-12,-8,-14,33,-28],[23145,7909,-1,0],[23145,7909,16,-7,21,18,58,-2,12,-18,35,-11,-7,17,25,13,57,4],[23362,7923,8,11,11,1,0,3],[23362,7923,0,-8,-5,-4,7,-5,0,-10,-7,-3,9,-6,9,0,-7,-4,0,-7,-4,-1,2,-7,8,4,4,-4,-4,-10,2,-13,-5,-2,3,-12,8,-1,1,-8],[23381,7938,-3,0,-1,7,6,1,-3,7,10,3,-6,13,-2,-3,-9,3,-11,9,-5,0,0,12,-5,4,4,13,8,-1,2,4,8,-2,12,3,3,-3,16,-2,5,6,11,3,7,-2,14,3],[23381,7938,5,3,7,-12,4,-1,6,3,28,-6,5,4,-4,21,9,3,-9,6,-1,4,7,4,12,0,0,5,-17,3,-3,14,10,10,-2,14,4,3],[23442,8016,9,7,4,-2,6,6,9,0,7,11,1,8],[23478,8046,12,5,11,-6,9,2,4,-3,1,-8,8,-4,12,-16,16,0,4,-4,-5,-3,-1,-5,10,-3,-3,-8,-18,4,-15,-2,-4,4,-10,1,-2,-9,-4,-2,-1,-9,10,-20,-3,-5,10,-6,-3,-4,18,-12,-1,-6,-6,-6,4,-6,6,3,4,-3,2,-9,6,4,4,10,21,-1,13,-4,-6,-8,-1,-12,-6,-4,0,-9,-5,0],[23383,7822,-1,0],[23383,7822,-9,-11,-23,-4,0,-6,-9,-15,3,-15,5,-5,-1,-15,23,-3,3,-12,39,0,-3,-8,3,-6,8,-5,8,7,7,0,6,4,9,-6,-4,-6,3,-5,23,2,22,10,32,2],[23607,7844,6,2,0,5,-6,2,-2,5,-12,5,-22,3,-1,7,-8,-2,-1,4],[23557,7875,-8,-4,-15,1,0,-7,-15,5,-12,-2,-3,3,16,13,3,-3,11,1,1,-5,5,4,13,-1],[23971,7998,-24,23,2,21,-21,4,-16,64,-61,-1,-22,17,4,13,-22,-6,-42,31,11,28,20,1,-13,18,29,8,32,44],[23848,8263,-70,-3,-9,15,-93,-13,-6,24,-16,8,7,17,-34,36,9,16,22,-8,9,14,-13,17,9,12,-15,7,11,7,-11,7,-25,-12,8,9,-10,18,-26,12,17,14,-7,17,-45,46,-65,-2,-17,-29,-59,5,-35,-16,-3,-43,-23,2,20,-21,-2,-15,-30,-14,-67,-1,-4,13,-13,-3,-23,-27,-14,0,-5,-17,-19,5,-18,29,-16,-1,-98,-46,7,-21,-35,-7,-21,11,-48,-5,9,19,-7,24,14,6,-23,59,-63,-6,0,-26,-32,-5,-30,-33,12,-33,-6,-22,-40,3,-32,-23,15,-5,-9,-15,23,-17,-39,-26,48,-35,-3,-19,18,-19],[23848,8263,27,21,-3,29,12,1,-24,27,17,77,-29,22,53,38,22,-27,45,-8,1,-24,39,-55,-1,-22,12,-3,35,46,37,18,2,18,84,33,37,-3,63,44,45,8,18,-15,38,23,10,27,53,-1,0,10,38,-10,13,14,-22,15,17,3,83,-27,7,12,69,12,-12,6,18,27,63,2,26,73],[22827,8147,30,-29,5,-43,44,-6,-25,-20,-61,-10,-3,-25,-19,8,-16,-19,24,-6,3,-14,33,1,1,-12,36,1,7,-50,28,-8,-28,-53,3,-27,-20,-20,-33,-5,-35,15,-46,-28,13,-45,-56,-40,-3,-58,57,-20,8,-36,35,-46,-10,-11,29,-6,-25,-50,-48,-55,0,-59,-16,5,-3,-18,-43,-16,25,-32,-7,-11,35,-26],[22827,8147,-14,-6,-1,-35,-42,-14,-11,12,-47,-34,-49,-6,-13,19,-43,-9,-27,-8,-10,-25,-21,-8,-58,27,-29,-9,-68,-92,-6,-34,-31,-7,-58,14,-27,-46,-38,-1,-9,-12],[22746,7273,36,-10,11,8,41,-22,35,2,49,-27,65,4,0,-18,42,32,23,-4,15,-20,34,12],[22746,7273,-6,-37,-10,-1,13,-9,-12,-1,1,-58,-15,-3,8,-37,-15,4,-10,-25,-38,-10,-1,-11,-23,5,-13,-24,-26,6,-1,-13,-54,-18,-18,12,1,-8,-69,-1,-46,12,0,-45,-50,1,-29,-15,-19,-28,-84,-7,-6,-11,-40,-5,-19,-23,-89,-3],[23097,7230,-4,25,-20,7,-18,37,41,53,41,10,57,86,1,19,52,5,10,9,-12,15,10,-3,12,23,20,-21,74,75,127,1,23,38,30,6,38,45],[23097,7230,-7,-28,-17,-8,0,-15,-6,-20,6,-3,19,18,6,2],[22076,6920,-30,19,0,37,76,150,-33,107,12,65,-22,37,10,13,-13,52,62,57,-9,30,19,3,11,22,0,18,-18,11,6,13,-42,37,-3,47,80,66,-6,21,26,45,-6,24,32,19,22,47,-25,13],[22076,6920,-4,-17,29,-36,-13,-18,40,-17,-11,-27,16,-17,-16,-10,39,-19,9,-22,36,-21,4,-20],[22225,7873,-13,17,15,27,-49,-15,-37,-47,-16,-2,-20,24,-28,-15,-28,23,-24,2,19,-31,-36,-13,-34,6,18,-11,-8,-17,-14,4,-37,-29,-8,-25,-23,-4,-34,-27,5,-14,-18,-1,-44,-38,-23,-45,26,-37,-27,-20,-27,25,-4,-73,-129,-13,-22,6,-9,27,-66,16],[19435,8559,134,-228,-43,-43,68,-68,73,-36,2,-70,57,22,-12,13,20,6,27,-34,-3,20,39,16,23,-22,15,14,0,23,78,-3,22,18,87,-12,27,-51,-15,-16,0,-52,-33,-16,-33,-37,-80,-26,76,-5,86,-35,15,-35,35,-6,0,-16,68,1,-1,-76,25,-4,2,-12,52,15,-6,-15,9,-17,18,-3,-1,-14,47,-12,7,-12,35,1,60,46,-48,40,124,33,111,-31,67,46,102,26,47,-8,-9,-24,33,-43,-7,-28,-26,-10,-37,-50,-89,-48,24,-50,-35,-23,9,-36,56,-16,100,-75,20,5],[20857,7486,30,17,119,13,57,24,57,0,4,16,28,4,16,41,-14,23,19,35,-9,14,7,55,28,43,-5,11,35,49,28,-2,-1,23,46,2,18,21,36,-1,3,-31,35,-38,-3,-17,-49,-44,-22,-66,-24,-14,92,-38,50,5,50,-32,-6,-9,48,-17],[20857,7486,79,-4,7,-16,-18,-6,3,-20,43,2,20,-34,42,-9,3,-21,20,-4,12,-21,-24,-7,0,-20,36,-40,23,-57,-34,-22,7,-48,10,5,10,-19,56,0,-14,-5,31,-42,11,11,29,-9],[21530,7573,2,-4,-8,-14,-4,3,-20,-5,-3,-12,-12,-4,-8,1,1,-4,6,-1,-12,-10,-10,-1,4,-5,8,1,-5,-14,-12,-8,-5,-29,10,-19,-8,-2,9,-6,4,-12,-6,-8,-5,5,-2,-5],[24741,8674,-44,15,-13,-7,-21,16,-2,12,30,-1,-7,11,23,7,-13,44,-28,35,11,26,-51,41,-1,29,-90,-45,-81,-6,3,45,-31,20,-5,19,11,11,-12,1,14,7,-14,2,-10,27,12,45,24,13,2,14,-19,4,5,29,-33,14,-7,37,-65,11,34,25,-11,25,17,5,82,-45,24,11,-3,12,17,0,12,-26,10,7,23,-24,14,1,10,12,-8,14,16,15,-7,33,64,11,13,24],[24741,8674,18,24,48,-42,48,-9,30,-32,-18,-16,21,-7,-14,-16,19,-7,44,41,40,17,-9,-21,7,-48,20,3,7,-35,17,-2,-5,-24,23,-14,-2,-24,25,-4,1,-29,13,8,24,-10,-40,-35,12,-6,-11,-21,4,-30,26,0,21,-55,48,-46,-40,-48,24,-13],[24636,9250,-34,37,-2,28,121,23,0,40,-20,-13,5,24,-46,11,21,-13,-6,-19,-31,2,-11,-22,-28,-4,-24,17,-2,31,-21,-4,13,26,-48,11,-39,45,35,39,113,47,28,35,48,13,144,103,32,-71,11,-1,-12,-17,23,11,10,30,-12,52,58,93,0,19,19,14,42,-12,21,13,10,53,-8,28,-21,12,19,3,-8,32,13,8,-11,18,28,21,-14,8,38,22,22,45,54,24,-1,29,-13,8,40,31,8,-5,12,34,-60,36,-82,80,-44,7,-53,-56,-48,-11,-27,11,-17,-22,-33,15,-63,-9,-43,20,-10,-16,-44,-10,-87,8,-30,34,4,16,-34,66,4,18,-20,17,1,14,22,4,9,19,-61,9,-7,20,-55,24,-44,-43,-22,-3,-25,7,-15,25,-92,31,82,45,46,47,-31,22,3,14,-36,19],[24636,9250,78,-5,78,13,16,-54,-14,-17,19,-19,-13,-14,32,-31,13,4,8,-16,17,-2,10,-21,97,1,10,18,32,-30,53,2,13,18,53,6,1,-33,61,-38,47,-4,67,23,45,-24,34,-1,26,-37,-22,-24,13,-52,26,16,75,-14,-18,-12,4,-21,28,-26,0,-18,17,2,15,-26,61,13,-8,43,25,-1,7,17,33,17,21,-28,-2,-43,33,-54,25,-7,-6,-24,30,-39,70,11,-4,38,9,7,98,11,33,30,14,-2,20,-36,57,42,10,-78,43,-7,47,-36,32,14,24,-17,32,15],[24180,6203,8,-1,2,4,8,-3,1,-25,5,-4,-6,-7,10,-4,4,6,8,2,8,-6,-3,-9,10,-2,8,3,11,-12,1,-10],[24180,6203,-2,16,-6,1,4,7,28,0,11,5,-3,17,6,9,11,-3,-6,20,6,3,6,12,13,9,2,-4,19,7],[24180,6203,-40,-9,3,-17,-42,-25,-14,32,-57,3,-30,18,-16,29,-59,-8],[24395,6323,-75,18,-20,10,-14,3,-9,13,-12,7,-12,-1,-13,-6,-16,-15,5,-1,45,-40],[23275,6928,14,51,67,4,2,12,56,-52,19,-56,41,30,34,-24,29,16,23,-5,-1,26,31,6,27,-5,-1,-17,21,-5,-10,-12,17,-21,37,10,11,45,65,14,-13,4,29,56,77,20,11,-10],[23275,6928,91,-50,28,0,11,-45,33,-19,65,-2,11,-15,12,9,25,-28,-1,-36,82,5,-11,-52,-16,-4,-17,-46,20,-18,35,11,6,-38,12,-6,-14,-11,3,-13,25,-26,76,3,-2,24,13,0,8,20,34,0,19,-26,14,0,9,-44,-29,-30,-35,27,-68,-1,4,-21,20,-2,3,-28,-12,-24,-27,-3,-2,-15,-21,-9,-6,-29,28,-18,-5,-12,32,-4,12,-10,-11,-12,26,7,22,-33],[23275,6928,-10,-8,-8,2,-7,-12,-11,5],[23777,6300,-7,-21,-5,-4,-16,0,-5,-10,1,-9,6,0,8,-10,62,1,0,3,11,9,8,0,0,-5,13,-4,6,3,9,-1,2,8,5,-8,-3,-9,6,-8,10,0,4,-4,15,1,13,-10,5,4],[23925,6226,-10,-60,-19,-12,-7,-24,-11,7,-30,-15,-1,-13,18,-2,16,-32,-41,-17,-49,14,-15,-9,10,-23,-16,-10,9,0,0,-42,-80,-84,-33,-5,-3,-14,-24,-6],[23687,5658,11,-10,46,14,16,-14,-14,-54,18,-11,18,-91,22,8,50,-16,18,21,21,0,7,25,21,5,33,-73,57,6,42,19,15,-7,24,-52],[23687,5658,8,38,-12,3,3,37,-13,27,-13,2,-6,19,-15,-3,7,7,-38,32,8,38,20,2,3,19],[23687,5658,-24,-14,12,-7,-4,-19,-40,-6,-12,-18,-48,-5,-23,-29,-44,36,-48,-22,3,-21,-18,-16,-40,-12,20,-18,9,-59,-19,-28,-75,-24,-26,-28,-2,-56,20,-17,-8,-20,-16,7,-21,-22,-5,-26,17,1,3,-12,-24,-30,-48,-21,10,-16,-23,-15,-11,-77,-31,-22,15,-32,-11,-6,4,-17],[23639,5879,-38,37,-92,2,-26,52,-32,-3,-8,18,-28,-19,8,-24,-53,-27,-26,-2,-14,14,6,9],[23075,6281,-1,18,25,36,36,21,48,7,5,70,-19,67,13,13,-57,-32,-43,34,-42,3,-1,53,-62,27,4,28,27,-9,50,9,14,34,-3,41,59,16,-15,38,10,0,3,19,-16,1,22,37,60,-10,39,-60,56,18,26,22,16,-3,-23,46,10,28,-42,0,-31,23,-11,16,7,23],[23075,6281,42,-52,23,11,16,-18,17,8,15,-21,24,-6,2,-12,-41,-18,-3,-22,-17,-14,29,-33,-1,-41,32,-22,14,-77],[23075,6281,-25,-3,-3,33,-14,10,-34,-27,-33,-2,-38,24,-16,-4,5,40,-58,-1,-21,19,-40,-20,-6,21,-21,-2,-19,29,-2,57],[23227,5964,8,2,11,-3,4,-6,6,1,38,21,11,0,5,3,7,27,7,6,9,0,16,-4,8,-5,4,-7,5,2,1,-9,7,4,6,-6,-3,-11,-21,-20,-4,1,-17,-18],[23227,5964,-45,-19,-41,23,-39,0,-8,-20,-37,-24,-34,13,8,-35,-31,12,-28,-19,17,-2,-10,-13,-75,-15,-43,8,-11,-26,-37,-6,-25,-32],[23239,6915,-136,1,-18,45,-34,8,-7,23,-79,10,12,18,-9,10,50,53,53,15,-2,13,28,31,42,9,8,16,30,9,5,16,28,2,10,28,-117,-44],[23179,4987,35,-17,24,5,11,-16,30,17,-4,-15,31,-40,57,10,-11,-22,48,-73,-13,-11,4,-41,20,-45,28,-13,0,-14],[23179,4987,2,-11,-16,6,-14,-32,18,-38,-31,-3,-55,50,-11,-12,-90,-15,-8,-20,-28,10,-5,-17,-8,12,-47,-20,-52,41,33,12,12,40,68,34,-10,11,12,20,-41,28,-31,-20,-69,-13,2,23,-21,15],[22788,5809,27,-42,16,-1,-14,-54,27,-15,-10,-10,16,-8,1,-15,-29,-27,-24,-5,7,-26,-55,-19,3,-27,-37,-51,7,-40,52,8,-21,-58,31,-29,-18,-29,5,-28,50,-19,-29,-84,43,13,12,-13,-46,-27,4,-24,-23,-39,14,-20,-8,-32],[22788,5809,-25,12,-24,-6,0,30,-17,5,29,39,-25,16,22,11,-15,21,-24,-2,5,35,-98,-82,-5,17,-21,-10,-8,26,23,34,-16,-18,-4,16],[22789,5088,-26,-22,-12,7,-34,-12,-67,42,-65,-44,-14,9,2,-18,34,-10,-13,-12,5,-43,-24,-6,-19,0,-24,48,-95,9,-13,-38,9,-26,-28,-24],[22547,6471,58,14,26,-9,11,10,44,-32,54,30,14,-24],[22205,6694,-6,-7,6,-12,0,-9,-8,-15],[22197,6651,12,-10],[22197,6651,-56,-32,-33,32,-14,-17,-26,-2,-144,23,-21,-7,-15,-18,71,-17,-1,-37,23,5,40,-14,20,-40,-37,-18,-78,11,-27,-60,20,-16,5,-23,-7,-41,10,-19,-10,-16],[22209,6634,27,-11,-5,-15,21,-7,-1,-24,44,-25,21,-33,12,8,138,-63,43,17,34,-9],[21917,6345,29,-5,0,-30,48,-8,-5,-8,35,-12,16,-50,-16,-14,6,-36,-14,-22,-14,17,-46,-7,-85,-73,-11,29,-31,-22,-8,9],[21917,6345,-61,-2,-1,17,-38,26,-115,54],[21821,6122,-27,4,-32,-28,-24,20,-24,-24,-29,4,-5,-23,36,-24,-13,-74,-29,-9,27,-26,19,31,12,-2,6,-33,40,-12,-5,-32,12,-7,-1,-22,28,16,16,-27,-6,-11,24,-19],[21846,5824,57,101,41,-2,12,29,67,6,51,-31,55,28,-29,27,11,16,-11,13,42,-4,7,16,99,-15,31,-25,73,1,41,-17,22,-18,-2,-13,36,-4,9,-29,30,24,51,-7,40,37],[21846,5824,2,-7,14,-4,2,-5,-12,-18,-5,-14,1,-21,12,-6,-1,-5,-8,-6,3,-4,-15,-7,1,-7,7,4,3,-3,11,3,3,-8,-9,-8,0,-9],[22405,4948,-63,10,-28,-29,-24,4,4,71,-19,22,-20,4,-35,-23,0,-18,-18,-5,-8,11,6,37,23,11,-2,14,45,47,-4,40,26,10,9,18,-22,9,-25,-8,-12,18,15,21,3,42,-61,23,-7,-20,-21,-6,-45,16,-57,-72,-14,-3,-15,20,-23,-2,7,24,-26,5,-38,-40,9,-17,-9,-9,-19,3,9,22,-19,12,-31,-4],[22405,4948,-19,-22,26,-58,-37,-23,13,-47,-17,-8,-9,-29,-31,6,-8,-39,-26,-3,-17,-31,-7,-65,14,-22,-15,-29,-28,-28,-32,-4,-1,-16,-61,-19,-2,-18,-10,3,19,-39,-28,-13,7,-9,-35,-6,-31,10,8,-60,-89,-10,-6,-35,-27,0,-7,-11,8,-32],[21855,5699,0,-36,23,-9,-18,-47,16,0,-16,-16,13,-47,21,-8,-2,-22,-32,-29,-32,5,-7,-23,-39,-26,-6,-20,-18,-4,31,-14,18,18,19,4,-6,-11,13,-1,15,17,47,-3,-4,-13,13,-2,7,-23,-20,-17],[21855,5699,-24,-16,-14,-46,-62,6,-10,13,11,29,-14,15,-14,-9,10,-7,-4,-17,-18,2,-1,37,12,18,-61,12,11,25,-16,55,-10,-8,-37,9,-41,-25,-23,48,-10,-12,-22,2,-4,14,-34,-7,6,-11,-13,-24,15,-13,-22,-27,-17,-10,-8,22,-38,3,-5,-22,-29,1,9,-17,-5,-14,-22,-4,-2,-28,-36,4,17,33,-35,37,6,-58,-26,-4],[21897,5352,-7,0,-19,-13,-14,1,4,-8,6,-3,4,3,7,-12,3,-13,-5,-3,1,-5,-5,-5,4,-3,-12,-7,-5,-14,-5,-4,3,-7,8,-1,5,-5,18,5,5,5,-5,-15,7,-18,8,-4,-2,-7,-11,1,1,-9,5,-5],[21896,5206,-28,-39,0,-21,-27,2,0,10,-11,-10,-11,13,-40,-18,37,1,-10,-18,12,-16,-13,-8,-42,3,-6,21,-19,-1,0,-18,-17,-9,4,-36,-63,43,-12,-19,-18,3,7,-8,-10,-3,-6,-36,-55,-19,-15,2,-1,21,-12,-7,-8,24,-38,-20,2,17,-9,-2,-3,21,-20,1,-18,41,-33,-9,-20,-24,10,-17,-8,-24,-166,-56,11,-14,-5,-25,-30,-25,-17,18,-23,-4,-66,21,-13,24,-32,0,-11,13,-24,-13],[22806,4501,10,1,3,5,12,2,2,3,12,-1,2,-3],[22711,4421,-4,14,1,7,4,0],[21016,4984,-8,-9,-3,-12,2,-5,-27,-7,-7,-5,-5,-11,-14,-3,-8,-8,-5,5,-15,3,-7,10,-13,4],[20906,4946,-2,-39,38,-43,-1,20,12,8,56,-4,29,-19,-5,-11,16,-16,-12,-9,15,-21,12,11,35,-20,8,23,12,2,11,-21,23,8,6,-10,41,19,39,-48,-12,-17,1,-45,-14,-15,-14,-9,-30,15,-42,-24,12,-16,-21,-2,-10,-26],[20906,4946,2,17,35,36,-19,13,27,31,14,-9,0,13,-37,12,1,12,-20,9,2,25,-24,-11,-1,21,-24,15,4,22,14,0,29,99,28,24,-4,12,-17,27,-24,7,-7,21,-14,-18,-47,4,-10,-25,-50,3,-23,53,14,31,-14,20,-16,-9,-5,11,53,44,13,33,49,-36,38,41,49,-33,43,10,9,-13,40,26,23,-11,25,68],[21275,5705,-34,76,-31,0,-10,14,-41,-8,-20,70,-47,1,-7,26,-18,4,-8,26,89,64,-8,7,11,19,-34,21],[21275,5705,-5,-10,-77,57,-16,-33,-38,-1,-16,-30,15,-31,19,10,21,-19,1,-24,62,3,25,-36,-5,-29,-136,-29,-23,21,-40,-13],[21702,6440,-28,-6,17,-16,-22,-5,1,-19,-18,-1,55,-41,2,-19,-40,-30,-31,-5,-1,-31,-29,-16,10,-10,-16,-19,10,-12,-23,-12,10,-16,-29,-23,-22,18,-19,-13,-32,4,-12,-20,18,-19,-91,-120],[21702,6440,-8,14,-32,-8,-14,9,-44,-13,-8,-13,-66,54,-39,1,-4,22,-11,2,-23,-27,-28,15,-12,46,-66,6,-63,-25,-70,29],[21411,6009,-7,-2,-8,10],[21395,6017,-6,-10,-6,-2,-16,5,-2,-4,-8,-3,-11,2,-1,7,-5,3,0,7,-5,2,0,7,-9,6,-4,10,6,2,-6,9,-10,5,-3,-4,-21,3,-2,-11,-6,-3,-10,1,-3,-4,-6,3,-2,-7,-6,1],[21252,6039,-5,-2,-11,10,-2,14,-8,4,1,-4,-21,14,-17,-1,-9,7,-11,1,-4,5,-7,-2,-6,-8,-1,-8,-8,-4,1,-14,-10,0,-9,4,-1,-8,8,-5,-3,-5,-17,0],[21110,6036,-3,-5,12,1,-4,-6],[21062,5541,1,21,-16,17,7,20,-17,0,-3,15,-38,-1,-18,-30,-63,-15,-35,22,-19,20,29,13,-10,18,13,7,-16,18,-14,-5,-12,20,1,26,33,18,-34,7,-60,-12,-21,13,-14,-28,19,-42,-35,-23,-11,12,-14,-6,-29,-37,25,-13,-13,-37,-70,-75,-40,-3,-11,-21,2,-77,32,-72,-13,-14,2,-23,-24,-1,-34,-31,-22,8,8,11,-14,12,-65,-31,-27,-28,-36,7,-19,-12,-5,22,-45,25,11,22,-49,40,13,3,11,33,-25,-9,-5,32,-46,28,7,35,-26,4,-72,141,-27,-23,-20,11,-27,-28,0,27,-28,10,-30,47,34,21,-3,15,-24,9,4,11,-18,21,-46,34,-7,29,-19,-6,-17,-38,-27,-16,6,-29,-12,-44,-14,10,-28,39,-10,159],[21215,6553,4,12,-5,1,-5,7,-7,-7,-8,4,-8,-5,-7,3,-9,-4,-5,1,0,-11,-9,-4,-2,4,-10,-2,-8,-7,-17,-5,-2,6,-4,-1,-2,14,-4,-1,-2,12,-6,5,1,7],[21100,6582,-24,-7,14,-28,-68,-28,-17,11,-29,-10,-12,13,-35,-1,-70,35,-1,22,27,13,-17,6,8,14,-15,39,23,4,-40,16,-9,39,-26,17,-53,-5,-37,11,-9,-9,-6,27,-33,-12,-38,12,-9,46,12,9,-16,20,-25,5,-13,22,-62,-33,10,-14,-43,1,-9,-23,-51,-1,38,-42,-8,-7,11,1,1,-24,27,-12,-3,-19,-41,-8,-14,-15,2,-22,-17,13,-5,-17,-53,-17,-11,30,21,9,14,26,-20,32,-15,-13],[21100,6582,28,-6,55,23,-4,30,15,2,-1,10,-42,17,-9,19,23,-1,3,22,26,25,43,-14,52,14,2,-16,17,-4,8,12,-19,26,-2,34,-13,7,18,39,17,9,-18,18,6,10,31,-7,7,23,-40,28,-36,2,-4,12,31,11,-3,14,24,13,-18,43,11,20,90,-3,53,-38,6,10,48,-4,8,12,15,-7,45,13,-43,49,19,13,41,-13,133,17,2,41,-17,14,-8,53,38,30,5,24,-19,59,-22,8,-10,-10,-24,27,-26,3,3,11,-12,-13,-21,5,-11,19,-13,-6,-7,19,-73,16,-12,16,-34,1,-8,37],[20354,6708,0,-17,-21,-14,-3,-12,17,-9,-20,-36,-29,25,-17,0,-5,-14,-17,21,-34,-8,12,-36,-12,-26,22,-17,-16,-33,-16,5,-29,-17,-48,16,-9,-31,-45,41,-8,-6,4,11,-28,-2,-10,-28,-20,7,3,39,-50,42,-5,-21,-17,-3,-9,-39,-32,22,-58,8,-15,31,-67,23,-20,25,4,19,-26,36,1,19,-50,44,-1,44,-39,0,-79,25,-29,-17,8,-18,-15,-23,-47,-6,-5,-10,9,-47,22,-6,5,-22,41,-11,-53,-48,7,-36,-30,-7,-5,-12,15,-38,61,-36],[20354,6708,-30,-8,-7,35,-17,6,-23,-12,-44,3,-2,37,-32,9,-46,58,11,27,26,14,134,-41,23,-20,23,15,21,-9,23,37,16,-5,7,17,15,0,-21,30,-44,16,-4,58,31,3,5,19,62,39,-25,25,3,24,31,2,11,30,48,-18,13,13,-25,42,20,19,32,-7,5,43,-18,8,37,26,-46,26],[19546,6505,98,-37,0,-21,43,-45,-4,-36,94,-91,-22,-25,-26,18,-9,-30,41,-39,-2,-23,33,-23,-11,-13,33,-154,-16,-51,25,-91],[19546,6505,-46,1,-10,11,-24,-9,19,-43,-25,-6,2,-44,-61,-1,-27,-21,-29,10,23,-59,-12,-9,-42,7,-27,17,-9,25,-27,2,-13,-5,-2,-26,13,-23,-18,-11,-1,16,-33,26,-17,0,-15,-27,-38,21,-25,-7,-30,42,19,10,-3,30,-25,-2,-15,34,-32,-8,36,14,-8,9,-62,4,-59,52,-30,-21,-14,5,-5,-14,-35,-2,-11,-16,-56,6,-8,17,-20,6,-41,-21,-55,37,-34,-7,-10,22,-31,-7,-36,13,-10,-9,-56,9,-20,-9,-11,7,1,22,-50,-9,-23,26,-61,30,-20,-7,-42,15,-15,-14,-16,9,-34,-6,-99,35,-79,59,0,27,-21,10,7,12,-29,13,-32,37,36,24,10,31,-13,14,0,47,-15,6,1,14,28,16,-16,22,-42,-5,3,42,-29,24,16,10,-7,17,54,25,-13,12,13,11,-8,10,15,40,-50,1,-24,13,-5,19,61,16],[19823,5844,-31,-11,11,-26,-18,-11,-1,-19,11,-11,-29,-2,-9,36,-32,-8,12,-44,-18,-14,6,-36,23,-28,-6,-24,-64,-23,-18,54,-18,-5,11,-24,-25,-20],[17942,7219,-157,54,-32,-15,-38,34,-21,4,-180,-28,-29,17,-55,-25,-81,-2,-93,-24,-18,-8,2,-16,-29,-41,-73,-19,-15,-20,-48,10,-21,18,-43,-8,-121,-40,1,-15,-59,-23,-31,13,-77,-18,-99,13,-25,17,-7,37,-34,4,-13,-10,-52,16,-27,-14,-1,-18,-59,-22,-1,-26,-69,-17,-34,0,-30,24,-29,-7,-24,17,-27,-19,-55,6,-51,22,-30,-19,-3,-12,19,-17,-21,-1,-46,-34,1,-27,-22,-10,-13,-64,-12,-10,-152,-12,0,-17],[17942,7219,46,-5,13,42,46,-24,85,-5,38,-24,26,18,29,2,-20,42,2,41,-59,11,-2,48,90,40,25,-3,-5,31,-18,8,-23,54,-23,1,-36,34,-52,16,2,118,-50,-16,-28,20,8,11,-14,17,63,3,37,20,2,14,136,16,222,59],[21454,7420,-18,9,-115,-3,8,-33,-21,4,24,-33,-3,-19,-26,-2,-14,-32,-15,-1,31,-16,-4,-41,66,-7,25,-28,-12,-29,8,-3,-18,-9,16,-15,-7,-10,-29,-14,-49,10],[21299,7147,-12,-9,9,-23,-4,1,-4,-11,5,-9,5,0,-1,-6,4,-7,-1,-10,-6,-11,-11,-7,-9,0,-1,-7,-9,5,-16,19,0,10,-9,0,-4,6,-12,-16,-6,12],[21214,7090,1,-1],[21214,7092,0,1],[19277,8546,-72,-37,-9,-22,17,-4,-5,-18,28,-21,-21,-14,13,-26,-17,-17,-97,-28,-54,-46,-33,42,-55,-21,-22,-26,-43,-7,-105,-78,-40,-47,-10,-43,-166,-18,-5,-53,-22,-31,-31,-128,-60,-56,14,-39],[18482,7808,16,12,125,16,17,-27,-4,-24,110,0,31,-11,0,-9,-26,-4,26,-17,97,9,38,-83,83,16,29,-3,28,-22,39,-3,50,22,72,-45,40,-6,23,26,57,-9,-8,25,17,21,-9,5,23,4,3,21,33,-10,19,7,-23,63,14,46,-10,12,77,-6,149,-77,30,19,15,32,54,-22,46,31,59,-27,-8,-11,118,-89,93,-44,12,-2,-4,22,-29,20,1,16,43,-14,4,-15,8,5,26,-23,57,-4,29,-21,11,6,-4,-33,62,-34,32,-11,19,15,28,-7,43,-35,37,14,26,-36,-5,-12,99,-62,8,-15,-30,-4,-8,-22,54,-40,-24,-12,32,-28,14,-41],[21211,7091,3,2,2,9,-7,-2,1,-2,-30,-8,-1,-7,21,5,7,6,4,-3],[21904,5350,-5,13,4,5,-1,8,-5,3,-6,-7,2,-6,2,0,2,-14,7,-2],[23553,7880,16,2,1,-6,-13,-1,-4,5],[21906,5349,5,-2,8,4,-5,-6,-8,4],[23335,5942,5,0,1,-4,-5,-2,-5,3,4,3],[21819,6116,2,-3,0,9,-2,-6]],"d":[[24558,4917,-2,-1,-55,-225],[24382,4340,-3,0,-148,-176,1,-3],[24004,3808,-113,-205,1,-2],[23813,3211,-2,-1,-1,-208,2,-2],[23706,2180,2,0,33,56,34,85,23,76,-2,3],[23250,1599,-3,-1,-142,-167,1,-2],[22356,681,2,-2,104,24,43,13,66,31,0,2],[21660,1201,2,3,-6,15,-5,27,-8,62,1,82,5,25,-2,2],[22012,2248,2,0,15,24,23,49,9,36,5,32,1,39,-2,22],[21972,3029,-2,18,-12,43,-20,45,-32,50,-46,57]],"n":[[22442,775,6,-6,8,5,-4,10,-8,-2,-2,-7],[22653,1625,16,14,-11,-15,12,10,7,14,0,10,-6,3,0,-13,-18,-23],[22399,770,4,-5,10,1,2,7,-8,5,-8,-8],[22293,3415,14,6,-10,-9,15,6,-4,6,-18,-5,3,-4],[23542,3037,3,-16,21,1,-21,4,-1,13,5,5,8,-10,11,-2,-11,5,-7,9,-7,-1,-1,-8],[22448,788,10,1,0,6,-7,1,-3,-8],[22347,3239,9,0,7,6,0,7,-7,3,-13,-5,15,0,0,-6,-11,-5],[22330,3251,-14,-9,-2,-9,8,-2,16,11,-17,-6,-1,4,16,12,-6,-1],[22779,1521,5,-8,13,-6,15,1,19,4,43,16,8,9,2,16,9,10,15,9,3,6,-3,11,-13,5,-12,-3,-29,-17,-12,-17,-36,-23,-22,-6,-5,-7],[22795,1775,8,-8,4,-10,5,6,-4,6,-10,7,-3,-1],[22791,1768,4,-9,7,1,-6,8,-5,0],[22395,3265,5,-4,15,4,0,5,-6,2,-14,-7],[22348,3291,5,3,4,10,-5,5,1,-10,-5,-8],[22443,1773,-2,5,-5,-6,7,1],[22758,1475,8,-3,0,5,-8,-2],[22839,1753,1,-7,10,-1,-6,12,-5,-4],[22447,3399,-5,-2,3,-5,14,2,-6,5,-6,0],[22938,2069,3,-6,4,1,4,10,-6,2,-5,-7],[23168,1942,4,-3,1,-9,7,4,5,22,-5,3,-6,-3,-6,-14],[22924,1993,4,-10,6,3,3,10,-13,-3],[22754,1527,1,-7,8,1,3,8,-12,-2],[21893,1469,0,-6,10,1,28,32,11,6,16,3,30,-4,2,4,-27,10,-32,-3,-24,-22,-14,-21],[23255,1776,4,-4,7,8,-5,3,-6,-7],[22495,3200,19,2,8,6,-4,6,-26,-5,-2,-8,5,-1],[22508,1769,6,-6,14,1,-8,8,-12,-3],[22894,2167,1,-4,8,7,10,-3,6,4,-2,11,-23,-15],[22482,3259,-5,-6,18,5,11,-1,1,5,-25,-3],[23298,2079,-6,-9,1,-8,20,-1,16,6,-1,6,-25,-3,5,14,-3,1,-7,-6],[23100,1980,10,-6,7,5,-1,4,-12,4,-4,-7],[22902,1624,4,-3,13,3,6,6,-6,2,-17,-8],[23034,1677,2,-8,11,-5,10,-1,6,8,-22,8,-7,-2],[22779,1601,2,-8,13,-4,0,6,-6,9,-9,-3],[22728,1795,3,-3,15,9,-2,3,-15,-6,-1,-3],[22939,2201,3,-1,17,15,1,6,-7,1,-14,-21],[22924,2286,7,1,1,18,-8,-1,0,-18],[21987,1570,0,-5,11,-3,12,7,7,10,-1,11,-9,-1,-16,-11,-4,-8],[22501,3293,16,12,-2,2,-15,-8,1,-6],[22769,2004,4,-3,1,24,-3,-1,-2,-20],[22941,3234,22,6,-2,3,-20,-3,0,-6],[23196,1864,-11,-2,4,-8,6,0,5,5,-4,5],[23554,2155,6,-4,7,10,-1,7,-6,0,-5,-6,-1,-7],[22848,2048,5,0,12,9,-2,3,-10,-5,-5,-7],[22092,1623,2,-9,17,5,9,12,-6,4,-22,-9,0,-3],[23102,1698,2,-6,7,0,3,6,-2,7,-9,-1,-1,-6],[22308,1509,1,-4,8,4,5,9,-9,3,-5,-12],[22332,1735,1,-10,11,5,-5,6,-7,-1],[22385,1614,5,-4,9,-1,5,4,-1,6,-12,2,-6,-7],[23453,2138,28,-4,3,7,-10,7,-15,-1,-6,-9],[22334,1530,7,0,9,11,-5,5,-7,-4,-4,-12],[22920,1769,9,0,7,7,-3,4,-10,-4,-3,-7],[23339,3269,3,-9,6,1,1,11,-5,3,-5,-6],[22530,1021,1,-10,6,-1,7,5,-8,9,-6,-3],[22328,1581,5,-4,10,0,0,8,-13,2,-2,-6],[22517,1112,6,-19,6,5,-6,16,-6,-2],[22505,1131,4,-8,4,3,-1,9,-6,2,-1,-6],[23072,2790,7,-5,9,4,-3,6,-9,-1,-4,-4],[22522,1074,6,-4,9,4,1,7,-13,-1,-3,-6],[22311,1562,6,-8,7,14,-3,4,-10,-10]]};
+  const state={loading:false,loaded:false,points:[],self:null,total:0,overseas:0};
+  const SEED_POINTS=[ // GCJ-02（由 WGS84 预转换，与后端 wgs84ToGcj02 统一）
+   [39.9056,116.4136], // 北京
+   [41.8081,123.4376], // 沈阳
+   [30.2718,120.1598], // 杭州
+   [30.5904,114.3109], // 武汉
+   [30.5703,104.0693], // 成都
+   [34.3400,108.9445], // 西安
+   [36.0608,103.8367], // 兰州
+   [22.5404,114.0630], // 深圳
+   [39.4812,117.5064], // 天津周边1
+   [38.7806,116.8658], // 天津周边2
+   [31.0580,121.1845], // 上海周边1
+   [23.3775,113.0655], // 广州周边1
+   [28.4365,115.6249]  // 南昌周边1
+  ];
+  let decoded=null,raf=null,active=false,resizeBound=false,ambientResumed=false;
+  let W=0,H=0,DPR=1,narrow=false,cv=null,g=null,layout=null;
+  let outerPx=[],outerBounds=[],innerPx=[],scsDashPx=[],scsIslPx=[],scsCoastPx=[];
+  let stardust=[];
+  let staticCv=null,staticReady=false,haloSp=null,coreSp=null;
+  let stars=[],halos=[],selfStar=null,lanterns=null;
+  let t=0,lastNow=0,selfBlinkStart=null,endEl=null;
+
+  function hash01(i,seed){
+   let h=((i+1)*2654435761^(seed||2166136261))>>>0;
+   h=Math.imul(h^(h>>>16),2246822507)>>>0;
+   h=Math.imul(h^(h>>>13),3266489909)>>>0;
+   return ((h^(h>>>16))>>>0)/4294967296;
+  }
+  function cl(v,lo,hi){return v<lo?lo:(v>hi?hi:v)}
+  function eIO(u){return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2}
+  function eOut(u){return 1-Math.pow(1-u,3)}
+
+  function decodeAll(){
+   if(decoded)return decoded;
+   const S=MAP_DATA.s||200;
+   const dec=arr=>{
+    const out=[];if(!arr||arr.length<2)return out;
+    let x=arr[0],y=arr[1];out.push([x/S,y/S]);
+    for(let k=2;k<arr.length;k+=2){x+=arr[k];y+=arr[k+1];out.push([x/S,y/S])}
+    return out;
+   };
+   decoded={
+    o:(MAP_DATA.o||[]).map(dec),
+    i:(MAP_DATA.i||[]).map(dec),
+    d:(MAP_DATA.d||[]).map(dec),
+    n:(MAP_DATA.n||[]).map(dec)
+   };
+   return decoded;
+  }
+
+  function makeSprites(){
+   if(!haloSp){
+    const c=document.createElement('canvas');c.width=128;c.height=128;
+    const x=c.getContext('2d');
+    const gr=x.createRadialGradient(64,64,0,64,64,64);
+    gr.addColorStop(0,'rgba(248,188,104,.24)');
+    gr.addColorStop(.22,'rgba(238,162,76,.12)');
+    gr.addColorStop(.50,'rgba(216,128,44,.036)');
+    gr.addColorStop(.78,'rgba(182,94,26,.008)');
+    gr.addColorStop(1,'rgba(156,74,16,0)');
+    x.fillStyle=gr;x.fillRect(0,0,128,128);
+    haloSp=c;
+   }
+   if(!coreSp){
+    const c=document.createElement('canvas');c.width=64;c.height=64;
+    const x=c.getContext('2d');
+    const gr=x.createRadialGradient(32,32,0,32,32,32);
+    gr.addColorStop(0,'rgba(248,200,118,.78)');
+    gr.addColorStop(.24,'rgba(242,174,88,.54)');
+    gr.addColorStop(.50,'rgba(224,136,52,.20)');
+    gr.addColorStop(.78,'rgba(198,108,32,.045)');
+    gr.addColorStop(1,'rgba(176,88,20,0)');
+    x.fillStyle=gr;x.fillRect(0,0,64,64);
+    coreSp=c;
+   }
+  }
+
+  function computeLayout(w,h){
+   narrow=w<640;
+   const portrait=narrow||h>w*1.02;
+   const cos0=0.74;
+   const minLng=73.2,maxLng=135.4,minLat=17.8,maxLat=53.8;
+   const spanX=(maxLng-minLng)*cos0,spanY=(maxLat-minLat);
+   let ox,oy,mw,mh,sc,padX;
+   if(narrow){
+    padX=Math.max(3,w*.012);
+    const topM=Math.max(46,h*.095);
+    const botM=Math.max(84,h*.14);
+    const avW=Math.max(160,w-padX*2),avH=Math.max(140,h-topM-botM);
+    sc=Math.min(avW/spanX,avH/spanY);
+    mw=spanX*sc;mh=spanY*sc;
+    ox=(w-mw)*.5;
+    oy=topM+Math.min(h*.015,Math.max(0,avH-mh)*.04);
+   }else if(portrait){
+    padX=Math.max(24,w*.040);
+    const topM=Math.max(40,h*.054);
+    const botM=Math.max(96,h*.22);
+    const avW=Math.max(240,w-padX*2),avH=Math.max(200,h-topM-botM);
+    sc=Math.min(avW/spanX,avH/spanY);
+    mw=spanX*sc;mh=spanY*sc;
+    ox=(w-mw)*.5;
+    oy=topM+Math.max(0,avH-mh)*.06;
+   }else{
+    padX=Math.max(36,w*.055);
+    const topM=Math.max(44,h*.08);
+    const botM=Math.max(76,h*.13);
+    const avW=Math.min(Math.max(280,w-padX*2),Math.min(w*.78,1080));
+    const avH=Math.min(Math.max(220,h-topM-botM),h*.74);
+    sc=Math.min(avW/spanX,avH/spanY);
+    mw=spanX*sc;mh=spanY*sc;
+    ox=(w-mw)*.5;
+    oy=topM+Math.max(0,h-topM-botM-mh)*.32;
+   }
+
+   const bw=narrow?cl(mw*.135,38,54):cl(mw*.115,64,104);
+   const bh=bw*1.32;
+   const bx2=Math.min(w-Math.max(6,padX*.6),ox+mw-(narrow?4:0));
+   const by2=Math.min(h-20,oy+mh+(narrow?32:18));
+   const bx1=bx2-bw,by1=by2-bh;
+   const sMinLng=105.0,sMaxLng=123.5,sMinLat=2.5,sMaxLat=25.8,sCos=0.9703;
+   const sSpanX=(sMaxLng-sMinLng)*sCos,sSpanY=(sMaxLat-sMinLat);
+   const sSc=Math.min((bw-6)/sSpanX,(bh-6)/sSpanY);
+   const sOx=bx1+(bw-sSpanX*sSc)*.5,sOy=by1+(bh-sSpanY*sSc)*.5;
+
+   return {
+    ox,oy,mw,mh,sc,minLng,maxLat,cos0,
+    scs:{x1:bx1,y1:by1,x2:bx2,y2:by2,w:bw,h:bh,ox:sOx,oy:sOy,sc:sSc,minLng:sMinLng,maxLat:sMaxLat,cos:sCos},
+    projMain(lng,lat){return [ox+(lng-minLng)*cos0*sc,oy+(maxLat-lat)*sc]},
+    projScs(lng,lat){return [sOx+(lng-sMinLng)*sCos*sSc,sOy+(sMaxLat-lat)*sSc]},
+    projPt(lat,lng){
+     if(lat<18.0&&lng>=108.0&&lng<=122.0)return [sOx+(lng-sMinLng)*sCos*sSc,sOy+(sMaxLat-lat)*sSc];
+     return [ox+(lng-minLng)*cos0*sc,oy+(maxLat-lat)*sc];
+    }
+   };
+  }
+
+  function prepChain(raw,projFn){
+   const pts=raw.map(p=>projFn(p[0],p[1]));
+   const cum=[0];let tot=0;
+   for(let k=1;k<pts.length;k++){
+    tot+=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);
+    cum.push(tot);
+   }
+   return {pts,cum,len:tot};
+  }
+
+  function pointInPoly(px,py,pts){
+   let inside=false;
+   for(let i=0,j=pts.length-1;i<pts.length;j=i++){
+    const xi=pts[i][0],yi=pts[i][1],xj=pts[j][0],yj=pts[j][1];
+    if(((yi>py)!==(yj>py))&&(px<(xj-xi)*(py-yi)/((yj-yi)||1e-9)+xi))inside=!inside;
+   }
+   return inside;
+  }
+
+  function isInsideOuter(px,py){
+   for(let k=0;k<outerPx.length;k++){
+    const b=outerBounds[k];
+    if(!b||px<b[0]||px>b[2]||py<b[1]||py>b[3])continue;
+    if(pointInPoly(px,py,outerPx[k].pts))return true;
+   }
+   return false;
+  }
+
+  function isExcludedForDust(px,py){
+   if(layout&&layout.scs){
+    const sb=layout.scs;
+    if(px>=sb.x1-4&&px<=sb.x2+4&&py>=sb.y1-4&&py<=sb.y2+4)return true;
+   }
+   if(isInsideOuter(px,py))return true;
+   const m=3.5;
+   return isInsideOuter(px+m,py)||isInsideOuter(px-m,py)||isInsideOuter(px,py+m)||isInsideOuter(px,py-m);
+  }
+
+  function snapToMapPoint(lat,lng,px,py){
+   if(lat<18.0&&lng>=108.0&&lng<=122.0&&layout&&layout.scs){
+    const sb=layout.scs,pad=1.5;
+    const xLo=sb.x1+pad,xHi=sb.x2-pad,yLo=sb.y1+pad,yHi=sb.y2-pad;
+    return [cl(px,xLo<=xHi?xLo:sb.x1,xLo<=xHi?xHi:sb.x2),cl(py,yLo<=yHi?yLo:sb.y1,yLo<=yHi?yHi:sb.y2)];
+   }
+   if(isInsideOuter(px,py))return [px,py];
+   let bestD2=1e18,bestX=px,bestY=py,bestDx=0,bestDy=0,bestK=-1;
+   for(let k=0;k<outerPx.length;k++){
+    const b=outerBounds[k],pts=outerPx[k].pts;
+    if(!b||!pts||pts.length<3)continue;
+    const bx=px<b[0]?b[0]-px:(px>b[2]?px-b[2]:0);
+    const by=py<b[1]?b[1]-py:(py>b[3]?py-b[3]:0);
+    if(bx*bx+by*by>=bestD2)continue;
+    const n=pts.length;
+    for(let i=0;i<n;i++){
+     const a=pts[i],c=pts[(i+1)%n];
+     const dx=c[0]-a[0],dy=c[1]-a[1];
+     const len2=dx*dx+dy*dy;
+     let u=len2>1e-9?((px-a[0])*dx+(py-a[1])*dy)/len2:0;
+     u=u<0?0:(u>1?1:u);
+     const cx=a[0]+u*dx,cy=a[1]+u*dy;
+     const d2=(px-cx)*(px-cx)+(py-cy)*(py-cy);
+     if(d2<bestD2){bestD2=d2;bestX=cx;bestY=cy;bestDx=dx;bestDy=dy;bestK=k;}
+    }
+   }
+   const len=Math.hypot(bestDx,bestDy);
+   if(len>1e-9){
+    const nx=-bestDy/len,ny=bestDx/len;
+    const epsList=[0.18,0.4,0.8,1.5];
+    for(let e=0;e<epsList.length;e++){
+     const eps=epsList[e];
+     const x1=bestX+nx*eps,y1=bestY+ny*eps;
+     if(isInsideOuter(x1,y1))return [x1,y1];
+     const x2=bestX-nx*eps,y2=bestY-ny*eps;
+     if(isInsideOuter(x2,y2))return [x2,y2];
+    }
+   }
+   const targets=[];
+   if(bestK>=0&&outerBounds[bestK]){
+    const b=outerBounds[bestK];
+    targets.push([(b[0]+b[2])*.5,(b[1]+b[3])*.5]);
+   }
+   targets.push(layout.projMain(108.9445,34.3400));
+   for(let ti=0;ti<targets.length;ti++){
+    const tx=targets[ti][0],ty=targets[ti][1];
+    if(!isInsideOuter(tx,ty))continue;
+    let lo=0,hi=1,okX=tx,okY=ty;
+    for(let it=0;it<14;it++){
+     const mid=(lo+hi)*.5;
+     const mx=bestX+(tx-bestX)*mid,my=bestY+(ty-bestY)*mid;
+     if(isInsideOuter(mx,my)){okX=mx;okY=my;hi=mid;}else{lo=mid;}
+    }
+    return [okX,okY];
+   }
+   return [bestX,bestY];
+  }
+
+  function buildStardust(){
+   stardust=[];
+   if(!W||!H)return;
+   const target=narrow?96:132;
+   const maxAttempts=target*10;
+   for(let a=0;a<maxAttempts&&stardust.length<target;a++){
+    const x=hash01(a,1013)*W;
+    const y=hash01(a,2029)*H;
+    if(isExcludedForDust(x,y))continue;
+    const u1=hash01(a,3041),u2=hash01(a,4057),u3=hash01(a,5077),u4=hash01(a,6089);
+    const tone=u3<.58?'236,196,138':(u3<.88?'222,172,108':'206,152,88');
+    stardust.push({
+     x,y,
+     r:0.28+Math.pow(u1,2.0)*0.34,
+     a:0.022+Math.pow(u2,2.0)*0.068,
+     rgb:tone,
+     ph:u4*6.283,
+     sp:0.40+hash01(a,7103)*0.65
+    });
+   }
+  }
+
+  function buildGeometry(){
+   const d=decodeAll();
+   outerPx=d.o.map(c=>prepChain(c,layout.projMain));
+   outerBounds=outerPx.map(ch=>{
+    let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+    for(const p of ch.pts){
+     if(p[0]<x0)x0=p[0];if(p[0]>x1)x1=p[0];
+     if(p[1]<y0)y0=p[1];if(p[1]>y1)y1=p[1];
+    }
+    return [x0,y0,x1,y1];
+   });
+   innerPx=d.i.map(c=>c.map(p=>layout.projMain(p[0],p[1])));
+   scsDashPx=d.d.map(c=>c.map(p=>layout.projScs(p[0],p[1])));
+   scsIslPx=d.n.map(c=>c.map(p=>layout.projScs(p[0],p[1])));
+   scsCoastPx=[];
+   const sb=layout.scs;
+   for(let k=0;k<Math.min(3,d.o.length);k++){
+    const pts=d.o[k].map(p=>layout.projScs(p[0],p[1]));
+    if(pts.some(p=>p[0]>=sb.x1-4&&p[0]<=sb.x2+4&&p[1]>=sb.y1-4&&p[1]<=sb.y2+4))scsCoastPx.push(pts);
+   }
+   buildStardust();
+   staticReady=false;
+  }
+
+  function rebuildStars(){
+   stars=[];halos=[];selfStar=null;
+   if(!layout)return;
+   const selfRaw=Array.isArray(state.self)&&state.self.length>=2&&Number.isFinite(state.self[0])&&Number.isFinite(state.self[1])?state.self:null;
+   let selfSkipped=false;
+   const cellSz=narrow?9:12;
+   const buckets=new Map();
+
+   const addToBucket=(x,y,idx)=>{
+    const key=Math.floor(x/cellSz)+','+Math.floor(y/cellSz);
+    let b=buckets.get(key);
+    if(!b){b={sx:0,sy:0,cnt:0,idxs:[]};buckets.set(key,b)}
+    b.sx+=x;b.sy+=y;b.cnt++;b.idxs.push(idx);
+    return b;
+   };
+
+   const pts=(state.points||[]).concat(SEED_POINTS);
+   const starBuckets=[];
+   for(let k=0;k<pts.length;k++){
+    const p=pts[k];
+    if(!Array.isArray(p)||p.length<2)continue;
+    const lat=+p[0],lng=+p[1];
+    if(!Number.isFinite(lat)||!Number.isFinite(lng))continue;
+    if(selfRaw&&!selfSkipped&&Math.abs(lat-selfRaw[0])<1e-4&&Math.abs(lng-selfRaw[1])<1e-4){
+     selfSkipped=true;continue;
+    }
+    const [rx,ry]=layout.projPt(lat,lng);
+    const [x,y]=snapToMapPoint(lat,lng,rx,ry);
+    const idx=stars.length;
+    const h=hash01(idx,911),h2=hash01(idx,1427);
+    stars.push({
+     x,y,
+     appearAt:4.5+hash01(idx,131)*5.625,
+     r:1.0+h*.38,
+     h,h2,
+     cnt:1,
+     isSelf:false
+    });
+    starBuckets.push(addToBucket(x,y,idx));
+   }
+
+   if(selfRaw){
+    const [rsx,rsy]=layout.projPt(selfRaw[0],selfRaw[1]);
+    const [sx,sy]=snapToMapPoint(selfRaw[0],selfRaw[1],rsx,rsy);
+    selfStar={x:sx,y:sy,appearAt:5.85,r:narrow?2.9:3.4,h:.5,h2:.5,cnt:1,isSelf:true};
+    addToBucket(sx,sy,-1);
+   }
+
+   const ms=cl(layout.mw/420,.85,2.35);
+   for(let k=0;k<stars.length;k++){
+    const b=starBuckets[k];
+    const cnt=b?b.cnt:1;
+    const s=stars[k];
+    s.cnt=cnt;
+    const logW=Math.log2(cnt+1);
+    s.coreR=(1.18+s.h*.24+Math.min(.16,(logW-1)*.09))*ms;
+    s.coreA=Math.min(.68,.50+s.h*.14+Math.min(.04,(logW-1)*.02));
+    s.haloR=(3.8+s.h2*1.2+Math.min(1.2,(logW-1)*.55))*ms;
+    s.haloA=Math.min(.64,.46+s.h*.14+Math.min(.05,(logW-1)*.03));
+    s.hasSpike=cnt>=2||s.h>.76;
+    s.spikeHalf=(3.4+s.h2*1.7+Math.min(.9,(logW-1)*.45))*ms;
+    s.spikeA=Math.min(.20,.11+s.h*.06+Math.min(.03,(logW-1)*.02));
+    s.spikeLw=cl(.44*ms,.42,.74);
+   }
+
+   buckets.forEach(b=>{
+    if(b.cnt<2)return;
+    const logW=Math.log2(b.cnt);
+    halos.push({
+     x:b.sx/b.cnt,
+     y:b.sy/b.cnt,
+     r:(5.5+Math.min(5.5,logW*1.8))*ms,
+     a:Math.min(.14,.035+.028*logW),
+     appearAt:5.4+hash01(Math.round(b.sx+b.sy),313)*4.5,
+     cnt:b.cnt,
+     idxs:b.idxs
+    });
+   });
+  }
+
+  function buildLanterns(){
+   if(lanterns!==null)return;
+   lanterns=[];
+   const MAX_L=72;
+   let picked=[];
+   if(stars.length<=MAX_L){
+    for(let k=0;k<stars.length;k++)picked.push({s:stars[k],w:stars[k].cnt||1});
+   }else{
+    const used=new Set();
+    const sorted=[...halos].sort((a,b)=>b.cnt-a.cnt);
+    for(const b of sorted){
+     if(picked.length>=MAX_L)break;
+     const id=b.idxs.find(i=>i>=0&&!used.has(i));
+     if(id!==undefined){used.add(id);picked.push({s:stars[id],w:b.cnt})}
+    }
+    if(picked.length<MAX_L){
+     const rem=[];for(let k=0;k<stars.length;k++)if(!used.has(k))rem.push(stars[k]);
+     const need=MAX_L-picked.length,step=rem.length/Math.max(1,need);
+     for(let k=0;k<need&&k<rem.length;k++)picked.push({s:rem[Math.floor(k*step)],w:1});
+    }
+   }
+   for(let k=0;k<picked.length;k++){
+    const {s,w}=picked[k];
+    lanterns.push({
+     x0:s.x,y0:s.y,star:s,
+     departAt:17.0+s.h*3.3,
+     speed:(narrow?29:36)+s.h2*(narrow?16:20),
+     life:8.4+s.h*2.6,
+     scale:.78+s.h2*.32+Math.min(.22,Math.log2(w+1)*.06),
+     swayAmp:7+s.h*10,
+     swaySpd:1.05+s.h2*.7,
+     swayPh:s.h*6.283,
+     topY:H*(.14+s.h*.15),
+     isSelf:false
+    });
+   }
+   if(selfStar){
+    lanterns.push({
+     x0:selfStar.x,y0:selfStar.y,star:selfStar,
+     departAt:20.8,
+     speed:narrow?34:41,
+     life:13.8,
+     scale:1.25,
+     swayAmp:8,
+     swaySpd:1.05,
+     swayPh:1.2,
+     topY:H*.035,
+     isSelf:true
+    });
+   }
+  }
+
+  function strokeFullPoly(ctx,pts){
+   if(pts.length<2)return;
+   ctx.beginPath();
+   ctx.moveTo(pts[0][0],pts[0][1]);
+   for(let k=1;k<pts.length;k++)ctx.lineTo(pts[k][0],pts[k][1]);
+   ctx.stroke();
+  }
+
+  function drawPartialChain(ctx,ch,ratio){
+   if(ratio<=0||ch.pts.length<2)return null;
+   if(ratio>=1){strokeFullPoly(ctx,ch.pts);return null}
+   const target=ch.len*ratio;
+   ctx.beginPath();
+   ctx.moveTo(ch.pts[0][0],ch.pts[0][1]);
+   let tip=ch.pts[0];
+   for(let k=1;k<ch.pts.length;k++){
+    if(ch.cum[k]<=target){
+     ctx.lineTo(ch.pts[k][0],ch.pts[k][1]);
+     tip=ch.pts[k];
+    }else{
+     const prev=ch.cum[k-1],seg=ch.cum[k]-prev;
+     const f=seg>0?(target-prev)/seg:0;
+     const tx=ch.pts[k-1][0]+(ch.pts[k][0]-ch.pts[k-1][0])*f;
+     const ty=ch.pts[k-1][1]+(ch.pts[k][1]-ch.pts[k-1][1])*f;
+     ctx.lineTo(tx,ty);
+     tip=[tx,ty];
+     break;
+    }
+   }
+   ctx.stroke();
+   return tip;
+  }
+
+  function drawScsInset(ctx,alpha){
+   if(alpha<=.005||!layout)return;
+   const sb=layout.scs;
+   ctx.save();
+   ctx.globalAlpha=alpha;
+   ctx.beginPath();ctx.rect(sb.x1,sb.y1,sb.w,sb.h);ctx.clip();
+   ctx.lineCap='round';ctx.lineJoin='round';
+   ctx.strokeStyle='rgba(218,184,138,.08)';ctx.lineWidth=.45;
+   for(const pts of scsCoastPx)strokeFullPoly(ctx,pts);
+   ctx.strokeStyle='rgba(224,190,142,.14)';ctx.lineWidth=.5;
+   for(const pts of scsIslPx)strokeFullPoly(ctx,pts);
+   ctx.strokeStyle='rgba(220,186,138,.11)';ctx.lineWidth=.55;
+   for(const pts of scsDashPx)strokeFullPoly(ctx,pts);
+   ctx.restore();
+  }
+
+  function drawStardust(ctx,nowT){
+   if(!stardust.length)return;
+   const dustEnv=nowT<16.95?1:(nowT<20.0?1-0.55*eIO((nowT-16.95)/3.05):0.45);
+   ctx.save();
+   for(const d of stardust){
+    const tw=.86+.14*Math.sin(nowT*d.sp+d.ph);
+    ctx.fillStyle='rgba('+d.rgb+','+(d.a*tw*dustEnv).toFixed(3)+')';
+    ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,6.283);ctx.fill();
+   }
+   ctx.restore();
+  }
+
+  function drawMapLines(ctx,nowT){
+   const mw=layout?layout.mw:380;
+   // Whisper-faint warm champagne provincial borders (barely-there hairline)
+   const inA=eOut(cl((nowT-3.6)/5.85,0,1));
+   if(inA>.005){
+    ctx.save();
+    ctx.strokeStyle='rgba(226,192,150,'+(inA*.195).toFixed(4)+')';
+    ctx.lineWidth=cl(mw/1500,.42,.65);ctx.lineCap='round';ctx.lineJoin='round';
+    for(const pts of innerPx)strokeFullPoly(ctx,pts);
+    ctx.restore();
+   }
+
+   // Restrained fine warm champagne-gold outer contour (zero shadowBlur) + intro trace (0..4.2s)
+   const tips=[];
+   ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+   ctx.strokeStyle='rgba(232,196,152,.46)';
+   ctx.lineWidth=cl(mw/900,.62,1.05);
+   for(let k=0;k<outerPx.length;k++){
+    let p=0;
+    if(k===0)p=eIO(cl(nowT/9.0,0,1));
+    else if(k<=2)p=eIO(cl((nowT-4.05)/4.275,0,1));
+    else p=eIO(cl((nowT-5.175)/3.6,0,1));
+    if(p<=0)continue;
+    const tip=drawPartialChain(ctx,outerPx[k],p);
+    if(tip&&k<=2)tips.push(tip);
+   }
+   // Delicate warm micro-spark nib while tracing
+   if(tips.length&&haloSp&&coreSp){
+    ctx.globalCompositeOperation='lighter';
+    for(const tp of tips){
+     ctx.globalAlpha=.42;
+     ctx.drawImage(haloSp,tp[0]-6,tp[1]-6,12,12);
+     ctx.globalAlpha=.68;
+     ctx.drawImage(coreSp,tp[0]-2.2,tp[1]-2.2,4.4,4.4);
+    }
+   }
+   ctx.restore();
+
+   // Borderless South China Sea islands & 10-dash line softly integrated (2.6..4.3s)
+   const scsA=eOut(cl((nowT-5.85)/3.825,0,1));
+   drawScsInset(ctx,scsA);
+  }
+
+  function ensureStaticCache(){
+   if(staticReady&&staticCv)return;
+   staticCv=document.createElement('canvas');
+   staticCv.width=Math.round(W*DPR);
+   staticCv.height=Math.round(H*DPR);
+   const sg=staticCv.getContext('2d');
+   sg.setTransform(DPR,0,0,DPR,0,0);
+   drawMapLines(sg,10);
+   staticReady=true;
+  }
+
+  function drawCrossSpike(ctx,x,y,halfLen,alpha,lw){
+   if(alpha<=.01||halfLen<=1)return;
+   const a=Math.min(.32,alpha);
+   ctx.save();
+   ctx.lineCap='round';
+   ctx.lineWidth=lw||.52;
+   const gh=ctx.createLinearGradient(x-halfLen,y,x+halfLen,y);
+   gh.addColorStop(0,'rgba(240,192,118,0)');
+   gh.addColorStop(.36,'rgba(248,208,140,'+(a*.36).toFixed(3)+')');
+   gh.addColorStop(.5,'rgba(248,206,136,'+a.toFixed(3)+')');
+   gh.addColorStop(.64,'rgba(248,208,140,'+(a*.36).toFixed(3)+')');
+   gh.addColorStop(1,'rgba(240,192,118,0)');
+   ctx.strokeStyle=gh;
+   ctx.beginPath();ctx.moveTo(x-halfLen,y);ctx.lineTo(x+halfLen,y);ctx.stroke();
+   const gv=ctx.createLinearGradient(x,y-halfLen,x,y+halfLen);
+   gv.addColorStop(0,'rgba(240,192,118,0)');
+   gv.addColorStop(.36,'rgba(248,208,140,'+(a*.36).toFixed(3)+')');
+   gv.addColorStop(.5,'rgba(248,206,136,'+a.toFixed(3)+')');
+   gv.addColorStop(.64,'rgba(248,208,140,'+(a*.36).toFixed(3)+')');
+   gv.addColorStop(1,'rgba(240,192,118,0)');
+   ctx.strokeStyle=gv;
+   ctx.beginPath();ctx.moveTo(x,y-halfLen);ctx.lineTo(x,y+halfLen);ctx.stroke();
+   ctx.restore();
+  }
+
+  function drawVisitorPoint(ctx,s,alpha){
+   if(alpha<=.01)return;
+   const hr=s.haloR||3.9;
+   const cr=s.coreR||1.2;
+   // Whisper-faint warm cradle beneath micro-glow (never a foggy blob)
+   ctx.globalAlpha=(s.haloA||.50)*alpha;
+   ctx.drawImage(haloSp,s.x-hr,s.y-hr,hr*2,hr*2);
+   // Ultra-fine cross glint only on brightest/clustered points
+   if(s.hasSpike){
+    ctx.globalAlpha=1;
+    drawCrossSpike(ctx,s.x,s.y,s.spikeHalf||4.0,(s.spikeA||.14)*alpha,s.spikeLw||.5);
+   }
+   // Soft warm-gold micro-glow core (no harsh white disc)
+   const dr=cr*1.6;
+   ctx.globalAlpha=(s.coreA||.54)*alpha;
+   ctx.drawImage(coreSp,s.x-dr,s.y-dr,dr*2,dr*2);
+  }
+
+  function drawSelfBeacon(ctx,sx,sy,ap,nowT,blinkStart){
+   if(ap<=.01)return;
+   // Concentric diffusion diameter ~19% of map width (radius ~9.6% mw)
+   const baseR=(layout?layout.mw:380)*.096;
+   const amb=.5+.5*Math.sin(nowT*1.1);
+   let lum=.90+.06*amb;
+   let radScale=.97+.04*amb;
+   let ringSpd=.042;
+   if(blinkStart!==null){
+    const bt=Math.max(0,nowT-blinkStart);
+    const mix=eOut(cl(bt/.55,0,1));
+    const wave=.5+.5*Math.sin(bt*4.0-1.5708);
+    lum=(1-mix)*lum+mix*(.52+.60*wave);
+    radScale=(1-mix)*radScale+mix*(.88+.24*wave);
+    ringSpd=.042+mix*.063;
+   }
+
+   ctx.save();
+   ctx.globalCompositeOperation='lighter';
+
+   // 1. Soft, restrained warm amber-gold diffuse glow (diameter ~18-20% mw)
+   const R=baseR*radScale;
+   const gr=ctx.createRadialGradient(sx,sy,0,sx,sy,R);
+   gr.addColorStop(0,'rgba(248,186,104,'+(cl(.50*lum,0,.68)*ap).toFixed(3)+')');
+   gr.addColorStop(.14,'rgba(242,162,76,'+(cl(.36*lum,0,.52)*ap).toFixed(3)+')');
+   gr.addColorStop(.30,'rgba(226,138,54,'+(cl(.22*lum,0,.32)*ap).toFixed(3)+')');
+   gr.addColorStop(.50,'rgba(202,114,38,'+(cl(.12*lum,0,.19)*ap).toFixed(3)+')');
+   gr.addColorStop(.72,'rgba(176,94,28,'+(cl(.055*lum,0,.095)*ap).toFixed(3)+')');
+   gr.addColorStop(.90,'rgba(150,74,18,'+(cl(.018*lum,0,.035)*ap).toFixed(3)+')');
+   gr.addColorStop(1,'rgba(130,58,12,0)');
+   ctx.fillStyle=gr;
+   ctx.beginPath();ctx.arc(sx,sy,R,0,6.283);ctx.fill();
+
+   // 2. 6 ultra-soft feathered concentric micro-glow ripples (zero hard stroke / zero bullseye)
+   const ringCount=6;
+   for(let k=0;k<ringCount;k++){
+    const u=(k/ringCount+nowT*ringSpd)%1;
+    const rk=baseR*(.14+.82*Math.pow(u,1.06))*(.94+.07*radScale);
+    const bw=baseR*(.026+u*.032);
+    const env=Math.min(1,u/.15)*Math.pow(1-u,1.35);
+    const ra=env*.085*cl(lum,.45,1.15)*ap;
+    if(ra<=.002)continue;
+    const r0=Math.max(.5,rk-bw),r1=rk+bw;
+    const rg=ctx.createRadialGradient(sx,sy,r0,sx,sy,r1);
+    rg.addColorStop(0,'rgba(244,178,94,0)');
+    rg.addColorStop(.32,'rgba(248,192,114,'+(ra*.45).toFixed(4)+')');
+    rg.addColorStop(.50,'rgba(255,214,150,'+ra.toFixed(4)+')');
+    rg.addColorStop(.68,'rgba(248,192,114,'+(ra*.45).toFixed(4)+')');
+    rg.addColorStop(1,'rgba(244,178,94,0)');
+    ctx.fillStyle=rg;
+    ctx.beginPath();ctx.arc(sx,sy,r1,0,6.283);ctx.fill();
+   }
+
+   // 3. Whisper-thin 4-point warm glint
+   const rayLen=baseR*.24*(.92+.14*lum);
+   const rayLw=cl(baseR*.014,.52,.95);
+   drawCrossSpike(ctx,sx,sy,rayLen,cl(.28*lum,0,.32)*ap,rayLw);
+
+   // 4. Small soft warm-ivory core (never glaring)
+   const coreR=baseR*.072*(.94+.08*lum);
+   const cg=ctx.createRadialGradient(sx,sy,0,sx,sy,coreR*2.1);
+   cg.addColorStop(0,'rgba(255,222,158,'+(cl(.86*lum,0,.92)*ap).toFixed(3)+')');
+   cg.addColorStop(.34,'rgba(248,192,108,'+(cl(.62*lum,0,.76)*ap).toFixed(3)+')');
+   cg.addColorStop(.68,'rgba(236,154,68,'+(cl(.22*lum,0,.32)*ap).toFixed(3)+')');
+   cg.addColorStop(1,'rgba(212,118,40,0)');
+   ctx.fillStyle=cg;
+   ctx.beginPath();ctx.arc(sx,sy,coreR*2.1,0,6.283);ctx.fill();
+
+   ctx.restore();
+  }
+
+  function drawLantern(ctx,lx,ly,morph,sc,alpha,isSelf,tilt){
+   if(alpha<=.005)return;
+   const m=eOut(cl(morph,0,1));
+   const baseR=(narrow?10:13)*sc;
+   const haloR=(isSelf?1.45:.95)*baseR*(.65+.95*m);
+   ctx.save();
+   // Restrained warm golden micro-glow around rising lantern
+   ctx.globalCompositeOperation='lighter';
+   ctx.globalAlpha=alpha*(isSelf?.44:.32);
+   ctx.drawImage(haloSp,lx-haloR,ly-haloR,haloR*2,haloR*2);
+   if(isSelf&&m>.1){
+    const outerR=haloR*1.55;
+    ctx.globalAlpha=alpha*.13;
+    ctx.drawImage(haloSp,lx-outerR,ly-outerR,outerR*2,outerR*2);
+   }
+   ctx.globalCompositeOperation='source-over';
+
+   if(m>.06){
+    const lw=(narrow?9.2:11.4)*sc*m;
+    const lh=lw*1.32;
+    ctx.translate(lx,ly);
+    ctx.rotate(tilt);
+    ctx.globalAlpha=alpha*m*(isSelf?.88:.78);
+    const gr=ctx.createRadialGradient(0,lh*.12,lw*.06,0,0,lh*.72);
+    gr.addColorStop(0,'#ffedc2');
+    gr.addColorStop(.36,'#f2b254');
+    gr.addColorStop(.74,'#c96220');
+    gr.addColorStop(1,'#7a260e');
+    ctx.fillStyle=gr;
+    const hw=lw*.5,hh=lh*.5,bw=hw*.68;
+    ctx.beginPath();
+    ctx.moveTo(-bw,hh);
+    ctx.quadraticCurveTo(-hw*1.08,0,-hw*.86,-hh*.55);
+    ctx.quadraticCurveTo(0,-hh*1.12,hw*.86,-hh*.55);
+    ctx.quadraticCurveTo(hw*1.08,0,bw,hh);
+    ctx.closePath();
+    ctx.fill();
+    // Subtle warm flame core at bottom rim
+    ctx.fillStyle='rgba(255,238,196,.82)';
+    ctx.beginPath();ctx.ellipse(0,hh*.90,bw*.45,Math.max(.85,lh*.06),0,0,6.283);ctx.fill();
+   }else{
+    // Pinpoint micro-glow core before morphing
+    const cr=(isSelf?2.6:1.35)*sc*1.6;
+    ctx.globalCompositeOperation='lighter';
+    ctx.globalAlpha=alpha*.54;
+    ctx.drawImage(coreSp,lx-cr,ly-cr,cr*2,cr*2);
+   }
+   ctx.restore();
+  }
+
+  function resize(){
+   if(!cv)return;
+   DPR=Math.min(window.devicePixelRatio||1,2);
+   W=cv.clientWidth||innerWidth;
+   H=cv.clientHeight||innerHeight;
+   cv.width=Math.round(W*DPR);
+   cv.height=Math.round(H*DPR);
+   g=cv.getContext('2d');
+   g.setTransform(DPR,0,0,DPR,0,0);
+   g.fillStyle='#000000';
+   g.fillRect(0,0,W,H);
+   layout=computeLayout(W,H);
+   buildGeometry();
+   rebuildStars();
+   if(lanterns!==null){lanterns=null;buildLanterns()}
+  }
+
+  function tick(now){
+   if(!active)return;
+   try{
+    const dt=Math.min(.05,(now-lastNow)/1000);
+    lastNow=now;t+=dt;
+    // Pure black backdrop + subtle stardust strictly outside map silhouette
+    g.fillStyle='#000000';
+    g.fillRect(0,0,W,H);
+    drawStardust(g,t);
+
+    // Phase 1 & 3: Map outline + provincial borders (0..6.55s animate, 6.55..17.4s cached, 17.4..19.8s fade out)
+    const mapFade=t<15.2?1:(t<17.6?1-eIO((t-15.2)/2.4):0);
+    if(mapFade>.003){
+     if(t<9.85){
+      drawMapLines(g,t);
+     }else{
+      ensureStaticCache();
+      g.save();g.globalAlpha=mapFade;
+      g.drawImage(staticCv,0,0,W,H);
+      g.restore();
+     }
+    }
+
+    // Detect when 「2027 见」 (.end) appears in viewport to trigger self-star blink
+    if(selfBlinkStart===null){
+     let hit=t>=10.4;
+     if(!hit&&endEl){
+      const rc=endEl.getBoundingClientRect();
+      if(rc.height>0&&rc.top<H*.90&&rc.bottom>0)hit=true;
+     }
+     if(hit)selfBlinkStart=t;
+    }
+
+    // Phase 1-2: Static visitor stars & capped aggregation glow (fade out smoothly when lanterns lift off at t=19.2s)
+    const liftStarted=t>=16.95&&(stars.length>0||selfStar!==null);
+    if(liftStarted&&lanterns===null)buildLanterns();
+
+    const haloFade=t<16.8?1:(t<18.4?1-eIO((t-16.8)/1.6):0);
+    if(haloFade>.005&&halos.length){
+     g.save();
+     g.globalCompositeOperation='lighter';
+     for(const hl of halos){
+      const ap=eOut(cl((t-hl.appearAt)/1.1,0,1));
+      if(ap<=.01)continue;
+      g.globalAlpha=hl.a*ap*haloFade;
+      const r=hl.r;
+      g.drawImage(haloSp,hl.x-r,hl.y-r,r*2,r*2);
+     }
+     g.restore();
+    }
+
+    // Individual non-self visitor points (calm, steady, never blinking)
+    if(!liftStarted){
+     g.save();
+     g.globalCompositeOperation='lighter';
+     for(const s of stars){
+      const ap=eOut(cl((t-s.appearAt)/.9,0,1));
+      if(ap<=.01)continue;
+      drawVisitorPoint(g,s,ap);
+     }
+     g.restore();
+    }else if(t<18.4&&stars.length>72){
+     // Gently merge excess sub-stars into rising cluster lanterns
+     const subA=1-eIO(cl((t-17.0)/1.3,0,1));
+     if(subA>.01){
+      g.save();
+      g.globalCompositeOperation='lighter';
+      for(const s of stars)drawVisitorPoint(g,s,subA*.65);
+      g.restore();
+     }
+    }
+
+    // Self beacon before it lifts off (brightest on map with large golden halo + 4 soft concentric rings; pulses when 「2027 见」 appears)
+    const selfStillGrounded=selfStar&&(!liftStarted||t<20.8);
+    if(selfStillGrounded){
+     const ap=eOut(cl((t-selfStar.appearAt)/.9,0,1));
+     if(ap>.01)drawSelfBeacon(g,selfStar.x,selfStar.y,ap,t,selfBlinkStart);
+    }
+
+    // Phase 3: Visitor stars detaching into Kongming lanterns (self leaves LAST & rises HIGHEST)
+    if(liftStarted&&lanterns&&lanterns.length){
+     for(const l of lanterns){
+      if(l.isSelf&&t<l.departAt)continue; // self draws via selfStillGrounded above until t=23.0s
+      if(t<l.departAt){
+       // Waiting for staggered departure: stays glowing seamlessly at exact map spot
+       g.save();
+       g.globalCompositeOperation='lighter';
+       drawVisitorPoint(g,l.star||{x:l.x0,y:l.y0,coreR:1.2,coreA:.54,haloR:3.9,haloA:.50,hasSpike:false},1);
+       g.restore();
+       continue;
+      }
+      const age=t-l.departAt;
+      if(age>l.life)continue;
+      // C1-smooth liftoff from zero initial velocity (zero hard cut)
+      const T_ACC=1.6;
+      const dist=age<T_ACC?(.5*(l.speed/T_ACC)*age*age):(.5*l.speed*T_ACC+l.speed*(age-T_ACC));
+      let ly=l.y0-dist;
+      if(ly<l.topY){
+       // Gentle slow hover deceleration near peak height (self rises highest!)
+       const over=l.topY-ly;
+       ly=l.topY-Math.min(l.isSelf?28:18,over*.25);
+      }
+      const sway=Math.sin(age*l.swaySpd+l.swayPh)*l.swayAmp*Math.min(1,age/2.2);
+      const lx=l.x0+sway;
+      const tilt=Math.cos(age*l.swaySpd+l.swayPh)*.09*Math.min(1,age/2.2);
+      const fadeOut=age>l.life-2.6?cl((l.life-age)/2.6,0,1):1;
+      const morph=cl(age/1.65,0,1);
+      drawLantern(g,lx,ly,morph,l.scale,fadeOut,l.isSelf,tilt);
+     }
+     // Smoothly hand off to ambient DOM lanterns once liftoff wave has cleared center
+     if(!ambientResumed&&t>=25.2&&typeof cur!=='undefined'&&cur===6){
+      ambientResumed=true;
+      if(!window.__lanternInt&&typeof spawnLantern==='function'){
+       spawnLantern();
+       window.__lanternInt=setInterval(()=>{if(typeof cur!=='undefined'&&cur===6)spawnLantern()},5200);
+      }
+     }
+    }
+   }catch(e){}
+   if(active)raf=requestAnimationFrame(tick);
+  }
+
+  function fetchMapData(force){
+   if(state.loading||(state.loaded&&!force))return;
+   state.loading=true;
+   try{
+    const uid=(typeof store!=='undefined'&&store.get)?store.get('uid',''):'';
+    const q=uid?('?uid='+encodeURIComponent(uid)):'';
+    fetch('/api/map'+q,{cache:'no-store'})
+     .then(r=>r.ok?r.json():null)
+     .then(d=>{
+      if(d&&d.ok&&Array.isArray(d.points)){
+       state.points=d.points;
+       state.self=Array.isArray(d.self)&&d.self.length>=2?d.self:null;
+       state.total=typeof d.total==='number'?d.total:d.points.length;
+       state.overseas=typeof d.overseas==='number'?d.overseas:0;
+       state.loaded=true;
+       if(active&&layout){rebuildStars();if(lanterns!==null){lanterns=null;buildLanterns()}}
+      }
+     })
+     .catch(()=>{})
+     .finally(()=>{state.loading=false});
+   }catch(e){state.loading=false}
+  }
+
+  window.__s5MapPrefetch=function(){try{fetchMapData(false)}catch(e){}};
+  window.__s5MapHasPoints=function(){return (state.points&&state.points.length>0)||!!state.self||SEED_POINTS.length>0};
+  window.__s5MapStop=function(){
+   try{
+    active=false;
+    if(raf){cancelAnimationFrame(raf);raf=null}
+    if(g&&cv)g.clearRect(0,0,W,H);
+   }catch(e){}
+  };
+  window.__s5MapStart=function(){
+   try{
+    window.__s5MapStop();
+    cv=document.getElementById('s5Map');
+    if(!cv)return;
+    endEl=document.querySelector('#credits .end');
+    makeSprites();
+    t=0;lastNow=performance.now();selfBlinkStart=null;lanterns=null;ambientResumed=false;
+    resize();
+    if(!resizeBound){
+     resizeBound=true;
+     window.addEventListener('resize',()=>{if(active)try{resize()}catch(e){}});
+    }
+    fetchMapData(!state.loaded||!state.self);
+    active=true;
+    raf=requestAnimationFrame(tick);
+   }catch(e){}
+  };
+ }catch(e){}
 })();
 
 </script></body></html>
