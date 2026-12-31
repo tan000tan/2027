@@ -417,6 +417,11 @@ html,body{position:fixed;inset:0}
 #s3{background:#030305!important}
 #launchBtn{background:rgba(255,217,138,.18)!important;border-color:rgba(255,224,148,.78)!important;color:#ffeec2!important;box-shadow:0 8px 28px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,245,210,.45)!important}
 #zoomCard{opacity:1!important}
+#sHeci{background:linear-gradient(180deg,#c80406 0%,#b90207 55%,#960206 100%);display:flex;align-items:center;justify-content:center}
+#sHeci .heci-img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;user-select:none;-webkit-user-drag:none}
+@media (min-aspect-ratio:2/3){#sHeci .heci-img{width:auto;height:100%;max-width:100%;aspect-ratio:1080/1622;object-fit:cover}}
+#sHeci .next{position:absolute;left:50%;top:70%;right:auto;bottom:auto;transform:translate(-50%,-50%);z-index:40;padding:15px 44px;border-radius:99px;font-size:17px;letter-spacing:.24em;text-indent:.24em;white-space:nowrap;width:max-content;background:rgba(255,217,138,.18)!important;color:#ffeec2!important;border:1px solid rgba(255,224,148,.78)!important;backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);box-shadow:0 8px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,245,210,.55)!important}
+#sHeci .next:active{transform:translate(-50%,-50%) scale(.96)}
 </style></head><body>
 <div id="app"><canvas id="trWorldCv" aria-hidden="true"></canvas>
 <section class="stage on" id="s0" style="background:linear-gradient(180deg,#030e2c 0%,#0b1e48 52%,#6d7798 100%)">
@@ -488,6 +493,8 @@ html,body{position:fixed;inset:0}
 <div id="welcome"><div class="w1">Welcome to</div><div class="w2">2027</div></div>
 <div id="fwTapHint">点夜空任意处放一发烟花</div>
 <button class="next" data-go="4" id="next3" style="display:none">下一步</button></section>
+
+<section class="stage" id="sHeci"><img class="heci-img" src="heci.jpg" alt="二〇二七年新年贺词"><button class="next" type="button" data-go="5">拆红包</button></section>
 
 <section class="stage" id="s4">
 <iframe id="pktFrame" title="2027 新年红包" style="position:absolute;inset:0;width:100%;height:100%;border:0" srcdoc="&lt;!DOCTYPE html&gt;
@@ -1708,10 +1715,10 @@ html,body{position:fixed;inset:0}
 &lt;/html&gt;
 "></iframe>
 <div id="pktClosed"><h3>本轮红包已发完</h3><p>谢谢你的到来，新年快乐！<br>点右下角继续去领取你的 2027 纪念卡吧</p></div>
-<button class="next" data-go="5">下一步</button></section>
+<button class="next" data-go="6">下一步</button></section>
 
-<section class="stage" id="s6"><canvas class="fx-layer" id="s6Fx"></canvas><img class="thanks-img" src="./thanks-title.webp" alt="谢谢各位 2026 年的陪伴 红包拿好，2027 继续闹"><img class="sig-img" src="./tan-sig.webp" alt="— Tan"><div id="visitorBadge"></div><div class="s6-actions"><button type="button" class="act-btn primary" id="makeCardBtn">生成纪念卡</button><button type="button" class="act-btn" id="copyLinkBtn">复制链接</button></div><button class="next" data-go="6">片尾</button></section>
-<section class="stage" id="s5"><canvas class="fx-layer" id="s5Fx"></canvas><canvas class="fx-layer" id="s5Map" aria-hidden="true"></canvas><div id="credits"><div class="line"><span>想法</span><i>——</i><b>Tan</b></div><div class="line"><span>代码实现</span><i>——</i><b>agy</b></div><div class="line"><span>监制</span><i>——</i><b>Tan</b></div><div class="line"><span>生图</span><i>——</i><b>potato</b></div><div class="line"><span>动作设计</span><i>——</i><b>Tan</b></div><div class="line"><span>规格</span><i>——</i><b>potato</b></div><div class="line"><span>部署</span><i>——</i><b>Tan</b></div><div class="line"><span>验收</span><i>——</i><b>Tan</b></div><div class="line"><span>主演</span><i>——</i><b>Jolly</b></div><div class="line"><span>特别出演</span><i>——</i><b>Clawd</b></div><div class="line"><span>特别鸣谢</span><i>——</i><b>每一位点进来的人</b></div><div class="end">2027 见</div></div>
+<section class="stage" id="s6"><canvas class="fx-layer" id="s6Fx"></canvas><img class="thanks-img" src="./thanks-title.webp" alt="谢谢各位 2026 年的陪伴 红包拿好，2027 继续闹"><img class="sig-img" src="./tan-sig.webp" alt="— Tan"><div id="visitorBadge"></div><div class="s6-actions"><button type="button" class="act-btn primary" id="makeCardBtn">生成纪念卡</button><button type="button" class="act-btn" id="copyLinkBtn">复制链接</button></div><button class="next" data-go="7">片尾</button></section>
+<section class="stage" id="s5"><canvas class="fx-layer" id="s5Fx"></canvas><canvas class="fx-layer" id="s5Map" aria-hidden="true"></canvas><div id="credits"><div class="line"><span>Idea</span><i>——</i><b>Tan</b></div><div class="line"><span>代码实现</span><i>——</i><b>agy</b></div><div class="line"><span>监制</span><i>——</i><b>Tan</b></div><div class="line"><span>生图</span><i>——</i><b>potato</b></div><div class="line"><span>动作设计</span><i>——</i><b>Tan</b></div><div class="line"><span>规格</span><i>——</i><b>potato</b></div><div class="line"><span>部署</span><i>——</i><b>Tan</b></div><div class="line"><span>验收</span><i>——</i><b>Tan</b></div><div class="line"><span>主演</span><i>——</i><b>Jolly</b></div><div class="line"><span>特别出演</span><i>——</i><b>Clawd</b></div><div class="line"><span>特别鸣谢</span><i>——</i><b>每一位点进来的人</b></div><div class="end">2027 见</div></div>
 <div id="lanternLayer" aria-hidden="true"></div>
 <div id="s5Counter"></div>
 <div id="s5EndActions"><button type="button" class="act-btn primary" id="s5LanternBtn">放一盏灯</button><button type="button" class="act-btn" id="s5CardBtn">生成纪念卡</button><button type="button" class="act-btn" id="s5CopyBtn">复制链接</button></div>
@@ -1733,18 +1740,18 @@ function go(n){const prev=cur;const _ov=$('#opening');if(_ov&&n!==0){_ov.pause()
  if(prev===0&&n===1&&window.__trDawn)window.__trDawn();
  if(prev===2&&n===3){const s2el=$('#s2');if(s2el){s2el.classList.add('tilt-down');setTimeout(()=>s2el.classList.remove('tilt-down'),1150)}}
  if(prev===3&&n===4&&window.__trEmbers)window.__trEmbers();
- if(prev===4&&n===5&&window.__trWarm)window.__trWarm();
+ if(prev===5&&n===6&&window.__trWarm)window.__trWarm();
  if(cur===2&&n!==2&&window.__wallStop)window.__wallStop();
  if(cur===3&&n!==3){stopWishes();setTimeout(()=>{if(cur!==3&&window.__fwStop)window.__fwStop()},950)}
  if(cur===1&&n!==1&&window.__fxStop)window.__fxStop('s1Fx');
- if(cur===5&&n!==5&&window.__fxStop)window.__fxStop('s6Fx');
- if(cur===6&&n!==6){if(window.__fxStop)window.__fxStop('s5Fx');if(window.__s5MapStop)try{window.__s5MapStop()}catch(e){}clearTimeout(creditsEndTimer);clearInterval(window.__lanternInt);window.__lanternInt=null;const ll=$('#lanternLayer');if(ll)ll.textContent=''}
+ if(cur===6&&n!==6&&window.__fxStop)window.__fxStop('s6Fx');
+ if(cur===7&&n!==7){if(window.__fxStop)window.__fxStop('s5Fx');if(window.__s5MapStop)try{window.__s5MapStop()}catch(e){}clearTimeout(creditsEndTimer);clearInterval(window.__lanternInt);window.__lanternInt=null;const ll=$('#lanternLayer');if(ll)ll.textContent=''}
  $$('.stage').forEach((s,i)=>{s.classList.toggle('on',i===n);s.classList.toggle('gone',i<n)});cur=n;
  if(n===1){startWallPreload();if(window.__fxStart)window.__fxStart('s1Fx','s1')}
  if(n===2)buildWall();
- if(n===4&&!window.__sheepImgs){const a=new Image(),b=new Image();a.src='./sheep-a.webp';b.src='./sheep-b.webp';window.__sheepImgs={a,b}}
- if(n===5&&window.__fxStart)window.__fxStart('s6Fx','s6');
- if(n===6){runCredits();if(window.__fxStart)window.__fxStart('s5Fx','s5top')}
+ if(n===5&&!window.__sheepImgs){const a=new Image(),b=new Image();a.src='./sheep-a.webp';b.src='./sheep-b.webp';window.__sheepImgs={a,b}}
+ if(n===6&&window.__fxStart)window.__fxStart('s6Fx','s6');
+ if(n===7){runCredits();if(window.__fxStart)window.__fxStart('s5Fx','s5top')}
  if(n===0&&store.get('seen')){const sb=$('#startBtn');if(sb)sb.textContent='再 演 一 遍'}}
 $$('.next').forEach(b=>b.onclick=()=>{if(b.id==='skipNoteBtn'&&window.__runPlaneTransition){audio();window.__runPlaneTransition();return}go(+b.dataset.go)});
 /* 声音：WebAudio 合成真实感音效 */
@@ -3009,7 +3016,7 @@ function runCredits(){const c=$('#credits'),endBar=$('#s5EndActions'),cnt=$('#s5
  fetch('/api/status',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.ok&&typeof d.visits==='number'&&d.visits>0){totalVisits=d.visits;renderS5Counter()}}).catch(()=>{});
  c.style.top='0';c.style.transition='none';c.style.transform='translateY('+(c.parentElement.clientHeight||innerHeight)+'px)';
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transition='transform 16s linear';c.style.transform='translateY(-'+(c.clientHeight+40)+'px)'}));
- clearInterval(window.__lanternInt);creditsEndTimer=setTimeout(()=>{if(cur===6){renderS5Counter();if(cnt)cnt.classList.add('show');if(endBar)endBar.classList.add('show');const hasMapLift=!!(window.__s5MapHasPoints&&window.__s5MapHasPoints());if(!hasMapLift){spawnLantern();setTimeout(spawnLantern,700);window.__lanternInt=setInterval(()=>{if(cur===6)spawnLantern()},4800)}}},14500)}
+ clearInterval(window.__lanternInt);creditsEndTimer=setTimeout(()=>{if(cur===7){renderS5Counter();if(cnt)cnt.classList.add('show');if(endBar)endBar.classList.add('show');const hasMapLift=!!(window.__s5MapHasPoints&&window.__s5MapHasPoints());if(!hasMapLift){spawnLantern();setTimeout(spawnLantern,700);window.__lanternInt=setInterval(()=>{if(cur===7)spawnLantern()},4800)}}},14500)}
 $('#s5LanternBtn').addEventListener('click',()=>{audio();pop();spawnLantern();setTimeout(spawnLantern,220)});
 
 /* ===== 新增：D1 跨年编号预留位 / 复制链接 / 拍立得纪念卡 ===== */
@@ -4227,11 +4234,11 @@ $('#cardModal').addEventListener('click',e=>{if(e.target===$('#cardModal'))$('#c
       drawLantern(g,lx,ly,morph,l.scale,fadeOut,l.isSelf,tilt);
      }
      // Smoothly hand off to ambient DOM lanterns once liftoff wave has cleared center
-     if(!ambientResumed&&t>=25.2&&typeof cur!=='undefined'&&cur===6){
+     if(!ambientResumed&&t>=25.2&&typeof cur!=='undefined'&&cur===7){
       ambientResumed=true;
       if(!window.__lanternInt&&typeof spawnLantern==='function'){
        spawnLantern();
-       window.__lanternInt=setInterval(()=>{if(typeof cur!=='undefined'&&cur===6)spawnLantern()},5200);
+       window.__lanternInt=setInterval(()=>{if(typeof cur!=='undefined'&&cur===7)spawnLantern()},5200);
       }
      }
     }
